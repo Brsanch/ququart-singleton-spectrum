@@ -1,0 +1,17 @@
+# Binary-additive MDS codes on sixteen symbols and the ququart Singleton spectrum
+
+> Bryan Sanchez. Verification version 1.0.0. DOI 10.5281/zenodo.25223057. Exact finite calculations and mathematical proofs.
+
+## Questions and results
+
+- [Paper](paper.pdf) and [source](paper.tex). An F2-linear MDS subspace of (F2^4)^n of dimension 4t with g=n-t and min(t,g)>=4 satisfies n<=17. At 13<=n<=17 it is projective GRS up to independent GL(4,2) actions and site permutations. A scalar [12,4,9] example with reciprocal rank above two proves sharpness.
+- [Ququart stabilizer Singleton spectrum](spectrum.csv). For integers g>=1 and 0<=t<=g, unassisted binary-additive [[g+t,g-t,t+1]]_4 exists iff t<=T(g). For g=1,...,15 the thresholds are 1,2,3,2,5,3,4,4,4,3,6,4,4,3,3. For g>=16 use 1. Exactly 36 (n,k) pairs have d>=3 at equality. Self-dual lengths at this cutoff are 4,6,10 using minimum nonzero stabilizer weight. The Bell pair has d=2.
+- For GRS checks with t>=5 the only (n,t) are (16,5),(17,6), each unique as a label space up to permutations and independent binary symplectic maps. No classification of general nonadditive codes is asserted.
+
+## Reproduction
+
+- [Instructions](README.md). Run `python3 verify.py` to regenerate and check the archived records. Python 3.10+ and C++17 are required. The reduction and published seven-site exclusion are explained in the paper.
+- [Comparison checks](verify.py). For common ground-field polynomial evaluations at finite points in F16, integral MDS dimension t>=2 forces n<=3 over F2 and n<=6 over F4. Section 1.2 applies this bound to C(T,I) at the start of Ma, Liu and Ding, Section 4, with r>=2. Local binary equivalence can change Schur-square dimension from 28 to 30 at length 15.
+- [Classical counts](classical/data/counts.csv). C9 has 60 edges. C8 has 175 triangles and 70 edges outside them.
+- [C7 restrictions](classical/c7.csv). Test all four-cliques in the Q7 graph. Of 476 candidates, 56 have a singular three-row minor. The 420 survivors pass every square block test and have scalar reciprocal rank two.
+- [Alternating tests](quantum/by_rep.csv) and [rank witnesses](ranks.txt). Solve sum_i A_ai K_i A_bi^T = 0 for a<b. Q6 has 3,413 nonsingular assignments and at most 3 survivors where 15 are necessary. All 580 Q7 triangles have rank 42.

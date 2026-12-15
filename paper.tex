@@ -1,0 +1,763 @@
+\documentclass[11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage{needspace}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164B67}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Binary-additive MDS codes on sixteen symbols and the ququart Singleton spectrum},
+pdfauthor={Bryan Sanchez},pdfsubject={Sharp GRS rigidity from length 13 and the ququart Singleton spectrum},
+pdfkeywords={additive MDS codes, partial spreads, generalized Reed-Solomon codes, quantum MDS, stabilizer codes}}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\F}{\mathbb F}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\title{Binary-additive MDS codes on sixteen symbols\\and the ququart Singleton spectrum}
+\author{Bryan Sanchez}
+\date{Preprint \quad $\cdot$ \quad December 14, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a binary-linear code on sixteen symbols have integral dimension and codimension at least four in symbols. If it is maximum distance separable, its length is at most 17. From length 13 onwards it is equivalent to a projective generalized Reed--Solomon code under permutations and independent invertible binary symbol maps. A field-linear example of length 12 shows that the threshold is sharp. Our computer-assisted proof uses exact binary arithmetic to verify covers of partial spreads and reconstruct all lifts of a third row. The projective line exhausts two compatibility counts. In the remaining case 56 of 476 four-cliques fail a minor involving three added rows. In each surviving array the blocks lie in one field and the entrywise reciprocal matrix has rank two. We apply the result to unassisted binary-additive ququart stabilizers, allowing arbitrary nonsingular alternating forms on the coordinates. A fourth-row extension test and a rank test on alternating systems complete the existence table. Exactly 36 parameter pairs attain Singleton equality at distance at least three. Under the minimum nonzero stabilizer weight convention the self-dual lengths at this cutoff are 4, 6 and 10. We also determine the symplectic equivalence classes for generalized Reed--Solomon checks of dimension at least five.
+\end{abstract}
+\noindent\emph{Keywords.} Additive MDS codes, partial spreads, generalized Reed--Solomon codes, quantum MDS codes, stabilizers.
+
+\section{Two Singleton problems}
+A code on sixteen symbols may admit addition without admitting scalar multiplication over the field of order sixteen. The distinction matters twice for ququart stabilizers. Each Pauli label has four binary coordinates, and a binary change of basis at one site can change its commutation form. We first recover scalar structure from the length of a classical array. We then determine when local forms can be chosen to make the array isotropic.
+
+
+Let $V=\mathbb F_2^4$ and $K=\mathbb F_{16}$. A classical code here is a binary subspace of $V^n$ of dimension $4t$. Write $g=n-t$. It is MDS if restriction to any $t$ coordinates is bijective. This is equivalent to distance $g+1$ for $t>0$, by injectivity and the Singleton bound. Classical equivalence allows permutations and a separate element of $\mathrm{GL}(V)$ at each coordinate. Fixing a binary identification $K\simeq V$ imposes no scalar-linearity hypothesis.
+
+Write $H_j$ for the space $K[X,Y]_j$ of homogeneous forms of degree $j$ in two variables. Evaluate at chosen nonzero representatives of distinct points of $\mathbb P^1(K)$ and apply nonzero column multipliers. The resulting generalized Reed--Solomon code for $H_{t-1}$ is called projective GRS for any choice of $n\le17$ distinct points, including punctured and shortened codes. We use representatives $(x,1)$ and $(1,0)$ unless indicated. A change of representatives only changes multipliers.
+
+\begin{theorem}[Length and rigidity]
+Let $C$ be a binary-additive MDS code on sixteen symbols with integral dimension $t$ and codimension $g$, both at least four. Then $n\le17$, with equality attainable at every such split of 17. If $n\ge13$, then $C$ is equivalent to a projective GRS code over $K$. The threshold is sharp even among $K$-linear examples.
+\end{theorem}
+
+For MDS codes with $t,g\ge2$ the only longer possibility is length 18 with $\min(t,g)=3$, realized by a hyperoval and its dual. There is no assertion for fractional symbol dimension, unrestricted nonlinear codes or equivalence by field monomials alone.
+
+For quantum codes we use the unassisted ququart Pauli space with binary-additive stabilizer. Set
+\[
+ t=(n-k)/2,\qquad g=(n+k)/2,\qquad n=g+t,\quad k=g-t .
+\]
+Exact Singleton equality means $d=t+1$, so $t,g$ are integers and $0\le t\le g$. Here $4^k$ is the code dimension. An integral distance at equality forces integral $k$, even if one starts with arbitrary binary stabilizer rank. We take $n\ge1$. When $k=0$ distance means minimum nonzero stabilizer weight. This also specifies the convention for the self-dual endpoints below.
+
+\begin{theorem}[Singleton spectrum]
+Let $g\ge1$ and $0\le t\le g$ be integers. An unassisted binary-additive ququart stabilizer with parameters $[[g+t,g-t,t+1]]_4$ exists exactly when $t\le T(g)$, where
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{c|*{16}{c}}
+g&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&\ge16\\
+\hline
+T(g)&1&2&3&2&5&3&4&4&4&3&6&4&4&3&3&1
+\end{array}
+\]
+\end{theorem}
+Thus exactly $\sum_{g=1}^{15}(T(g)-1)=36$ parameter pairs $(n,k)$ have distance at least three. Exactly three of these have $k=0$, at lengths $4,6,10$. The additional self-dual endpoint of length two has distance two. These counts refer to parameters. Several isometry classes could occur at the same parameters. Explicit witnesses and shortening suffice for existence throughout this region.
+
+\begin{theorem}[GRS checks]
+Suppose $t\ge5$ and the stabilizer, as a classical binary array, is equivalent to a projective GRS code of dimension $t$. For Singleton equality the only possibilities are $(n,t)=(16,5),(17,6)$. Each occurs in one equivalence class of stabilizer label spaces under permutations and independent binary symplectic maps. If $t=4$, the analogous GRS case at length 14 is impossible by the explicit polynomial identity in Section~6. These conclusions allow completely arbitrary nonsingular alternating forms on the evaluation symbols.
+\end{theorem}
+
+Theorems A and B use exact finite calculations. Sections 2--4 explain the three finite cases for Theorem A and the sharpness example. Section 5 gives the additional exclusions for Theorem B. Section 6 proves Theorem C independently of these graphs. Section 7 assembles the spectrum. Appendix A describes the finite verification and its dependencies.
+
+\subsection{Relation to earlier work}
+Alderson's bound $n\le t+13$ for $t\ge4$ applies even without additivity, since $36\nmid16$ \cite[Corollary 4.1]{AL}. It already gives the sharp ceiling at $t=4$ but permits, for instance, $t=g=9$. Ball, Gamboa and Lavrauw \cite[Theorems 15 and 16 in the preprint]{BGL} obtained the longest-code result and the MDS conjecture for alphabet sixteen assuming linearity over $\F_4$. We retain only binary linearity. This changes the quotient geometry from lines over $\F_4$ to four-dimensional binary spaces. The classification of pseudo-ovals in $\mathrm{PG}(11,2)$ \cite[Theorem 2.10]{MON} concerns 17 sites in three symbol dimensions. Shortening to that dimension here would also reduce the length.
+
+For scalar codes the corresponding arcs are already covered by K\'eri's classification \cite{KE,KET}. For each of $r=3,4,5$ the tables in $\mathrm{PG}(r,16)$ give three projective classes at length 13, none complete, a single class at each length 14 through 17, and complete arcs at length 12. Thus each scalar 13-arc extends to a 14-arc, which must be projectively equivalent to an evaluation example. Our finite proof starts with binary four-spaces and derives the scalar and evaluation structures together. It uses no scalar classification as input.
+
+Adriaensen and Ball \cite[Theorems 1.2 and 5.7]{AB} recover field linearity from suitably placed linear projections. For base two and extension degree four, the full-field conclusion of their Theorem 1.2 for $t>3$ assumes $n>t+4$ and disjoint centers of total size at most $t-2$. Our argument supplies small projections directly, then uses the Cauchy characterization of generalized Reed--Solomon codes \cite{RS} to recover both the field and the evaluation structure. We prove the criterion we use. The pseudo-arc construction of Pavese and Santonastaso \cite{PS} gives only three degree-four orbits on the line over $\F_{16}$ under binary Frobenius. Its extension requiring characteristic at least four does not apply.
+
+For quantum codes we use the geometry developed by Ball, Moreno and Simoens \cite{BMS}, including a local recheck of their exclusion of $[[7,1,4]]_4$. Rains \cite[Theorem~2]{R} showed that codes attaining the quantum Singleton bound for $k>0$ are pure. Huber and Grassl \cite{HG} discuss purity, propagation and general length and shadow bounds. We derive the needed rank facts directly. Grassl and R\"otteler \cite{GR} describe many of the positive parameters. In the more restrictive $\F_{16}$- and $\F_4$-linear settings, Sanchez \cite[Theorems 1--3]{SQpaper} reports four attainable triples for $9\le n\le17$ and $d\ge5$. The exclusions there include $(12,4,5)$ and $(13,5,5)$. Both are attainable in the binary model. The distance-four case $(13,7,4)$ lies outside that classification. CertBounds \cite{CB} records all three positive parameters and a projection argument allowing degeneracy.
+
+A later CertBounds note \cite{CBs} gives the exclusions called Q6 and Q7 below, the counts for $g=8,9$ and the common-field argument for $t\ge4$, $g\ge9$. Here we derive the two compatibility bounds from the enumerations and prove saturation by subline counts. For the remaining six-row case we test four-cliques in the $g=7$ graph before imposing any alternating equations. This step gives rigidity down to length 13. The length-12 example proves sharpness. We also assemble the complete quantum parameter table.
+
+McGuire \cite[Proposition 3.4, Remark 4.2 and Theorem 5.2]{MC} gives the Frobenius construction, the separation of alternating components and a geometric characterization. His Table 2 includes the six starred triples
+\[
+ (15,9,4),\ (15,7,5),\ (16,8,5),\ (16,6,6),\ (17,11,4),\ (17,5,7).
+\]
+In particular, the last code shortens successively to the distance-six and distance-five entries at fixed $g=11$. Credit for the parent parameters also extends to lower bounds obtained by fixing logical ququarts or adjoining a fixed ququart. For example the former gives $(n,k)=(15,6),(16,5),(16,7),(17,3),(17,4)$ and the latter gives $(17,6),(18,5)$, at least at the corresponding parent distances. These consequences need not attain Singleton equality. We use the same twist method for short witnesses. Our question is whether \emph{any} binary-additive stabilizer works at each parameter. Answering it requires exclusions beyond a prescribed evaluation family.
+
+\subsection{Ground-field evaluations and Schur squares}\label{sec:comparison}
+
+Ma, Liu and Ding \cite{MLD} use Schur squares to distinguish additive codes from additive Reed--Solomon codes under monomial equivalence. Two distinctions matter for Theorem~A. The choice of coefficient field restricts the lengths of the evaluations below, and the choice of equivalence group determines whether square dimension is an invariant. We use no dual formula from their Theorem~3.6, corrected in \cite{MLDc}.
+
+\paragraph{Twisted evaluations and the orbit bound.}
+Write $K=\F_{q^r}$ with $q^r=16$ and $r>1$. The single twist of size two with hook $m-1$ in \cite[Section~3]{MLD} is described by Bhagat, Yadav and Sarma \cite[pp.~6--7 and Remark~3.5]{BYS}. With $m$ message coefficients and a fixed twist coefficient $\eta$, its polynomials are
+\[
+ f(X)=\sum_{j=0}^{m-1}a_jX^j+\eta a_{m-1}X^{m+1},
+ \qquad a_j,\eta\in\F_q .
+\]
+In the injective case $m=rt$ for symbol dimension $t$. The associated additive RS comparison uses ground-field coefficients as well, whereas the projective GRS codes of Theorem~A use coefficients in $K$.
+
+More generally, suppose an MDS code of integral symbol dimension $t\ge2$ has the form
+\[
+ \{(v_i f(\alpha_i))_{i=1}^n:f\in U\},\qquad
+ U\subseteq\F_q[X],\quad \alpha_i\in K,\quad v_i\in K^\times .
+\]
+Projection onto any one or two sites is surjective, by extending them to a $t$-set. Remove the multipliers. A point $\alpha_i$ of degree less than $r$ confines the corresponding symbol to the proper subfield $\F_q(\alpha_i)$. Two points in one Frobenius orbit satisfy $\alpha_j=\alpha_i^{q^s}$ for some $s$, hence $f(\alpha_j)=f(\alpha_i)^{q^s}$. Such a pair takes at most 16 values instead of 256. Thus each point has full degree and each orbit contributes at most one point. For either ground field the full-degree points are exactly $K\setminus\F_4$. Consequently
+\[
+ n\le\frac{12}{r}=
+ \begin{cases}
+ 3 & (q=2),\\
+ 6 & (q=4).
+ \end{cases}
+\]
+Since $t,g\ge4$ imply $n\ge8$, these evaluations lie outside the range of Theorem~A.
+
+\paragraph{The polynomial family $\mathcal C(T,I)$.}
+The same bound applies to the construction at the start of \cite[Section~4]{MLD}, with $r\ge2$ as in \cite[Section~2]{MLD}. For $I\subseteq\{0,\ldots,nr-1\}$ with $1\le k=|I|<nr/2$, Ma, Liu and Ding evaluate each polynomial in
+\[
+ V_I=\operatorname{span}_{\F_q}\{X^j:j\in I\}
+\]
+at all points of $T=\{\alpha_1,\ldots,\alpha_n\}$. If the resulting code $\mathcal C(T,I)\subseteq K^n$ is MDS of integral symbol dimension $t\ge2$, then its $\F_q$-dimension is $rt\le k$, even if evaluation has a kernel.
+
+No further property of $T$ is needed. Indeed, each monomial belongs to $V_I$, so $\alpha_i^j\in K$ for every $j\in I$. Let $h$ be the greatest common divisor of the positive exponents, which exist since $k\ge rt$. For $\alpha_i\ne0$, B\'ezout's identity expresses $\alpha_i^h$ as a product of integer powers of nonzero elements of $K$. For $\alpha_i=0$ we have $\alpha_i^h=0$. Thus replacing the points by $\alpha_i^h$ and the exponents by $j/h$ gives the same code with points in $K$. The orbit count applies regardless of the degree set, giving $n\le3$ for $q=2$ and $n\le6$ for $q=4$.
+
+\paragraph{A change of square dimension at length 15.}
+For $C\subseteq K^n$, write $C^{\star 2}$ for the binary span of the coordinatewise products $u\star v$ with $u,v\in C$. A monomial map permutes the products and scales each coordinate by the square of its multiplier. It therefore preserves $\dim_2 C^{\star 2}$. We exhibit two codes equivalent under Theorem~A for which these dimensions are 28 and 30.
+
+Let $C$ consist of evaluations on $K^\times$ of polynomials in $K[X]$ of degree at most three. Interpolation gives an MDS code with $(t,g)=(4,11)$. Its square consists of the evaluations of all polynomials of degree at most six, since every monomial through degree six factors into two of degree at most three and either factor may be scaled arbitrarily. Thus $\dim_2 C^{\star 2}=7\cdot4=28$. By the root bound, puncturing one site preserves this dimension.
+
+The relative trace $T(x)=x+x^4$ is $\F_4$-linear with kernel $\F_4$, hence maps onto $\F_4$. Take $c\in\F_4\setminus\F_2$. Since $T$ vanishes on $\F_4$, the map $L(x)=x+cT(x)$ is an $\F_4$-linear involution fixing 1. Apply it at just one site $i$ and denote the resulting map on words by $\Phi$. Expanding and using $c^2+c=1$ gives
+\[
+ L(x)L(y)+L(xy)=(c+c^2)T(x)T(y)=T(x)T(y).
+\]
+It follows that
+\[
+ (\Phi C)^{\star 2}=\Phi(C^{\star 2})\oplus\F_4 e_i,
+\]
+where $e_i$ is the $i$th unit vector. Indeed, the identity gives containment in the sum. For the reverse inclusion, write $\bar x$ for the constant word with entry $x$. The difference
+\[
+ \Phi(\bar x)\star\Phi(\bar y)-\Phi(\overline{xy})\star\Phi(\bar 1)
+ =T(x)T(y)e_i
+\]
+ranges over $\F_4 e_i$ by surjectivity of $T$. Subtracting such corrections from the transformed products recovers the generators of $\Phi(C^{\star 2})$. The sum is direct by the puncturing observation. The new binary dimension is therefore $28+2=30$. Both codes are $\F_4$-linear, so their squares also have different dimensions over $\F_4$, namely 14 and 15. Thus square dimension can distinguish two codes in the same equivalence class of Theorem~A. To rule out GRS equivalence at length 12, Section~4 instead uses a reciprocal minor after fixing the systematic sites and normalizing the binary blocks.
+
+\section{From arrays to compatibility graphs}
+
+\subsection{Systematic form and duality}
+
+Take a binary generator matrix with $4t$ rows. The four columns at a site span a four-space in the column ambient space $W$. Any $t$ site spaces are a direct sum equal to $W$. Conversely this condition suffices. Changing a site basis is an allowed symbol map. A simultaneous ambient change is a generator row operation.
+
+Choose $t$ sites as axes, giving $[I\mid A]$ with $A$ a $t\times g$ array of $4\times4$ binary matrices. Every square block subarray is invertible as a binary matrix. Indeed, supplement its columns by exactly the identity columns indexed by the omitted rows. This equivalence works in both directions. Normalize the first block row by right multiplying each nonsystematic block column by its top block inverse. Then left multiply each row by its new first block inverse and compensate on its systematic column. The first row and column now consist of identities. Two such normalizations with the same ordered sites differ only by simultaneous conjugation. In fact the residual change is $A_{ij}\mapsto P_i A_{ij}Q_j$ since the systematic columns fix their axes, and the two identity borders force $P_i=P$ and $Q_j=P^{-1}$ throughout.
+
+Shortening at an axis means restricting to words zero at that site and deleting it. It deletes its row of $A$. In column geometry this projects all other spaces modulo that axis, since the allowed message functionals annihilate it. Puncturing a nonsystematic site deletes its column. Both preserve the indicated MDS property. Binary dot-product duality gives $[A^{\mathsf T}\mid I]$, including transposition inside the blocks. It interchanges $t,g$ and transports local maps by inverse transpose. Equivalently use the nondegenerate trace pairing $\operatorname{Tr}_{K/\mathbb F_2}(uv)$ after a fixed local identification with the binary dual. For a $K$-linear code trace orthogonality is field orthogonality by scaling one word.
+
+For completeness, shortenings and duals of projective GRS are projective GRS. Vanishing at specified sites factors off their distinct linear forms, leaving the expected degree and nonzero multipliers elsewhere. On the full line the sum of evaluations of any degree-15 homogeneous form is zero. The finite power sums vanish for exponents 0 through 14 and at exponent 15 the value 1 cancels infinity. For a set of size $n$ multiply the product of a degree-$(t-1)$ and a degree-$(g-1)$ form by the linear factors at all $17-n$ omitted points. The total degree is 15. This supplies reciprocal multipliers adjusted by the omitted factors, and the dimensions give the dual.
+
+\subsection{A common quotient and its lift}
+
+Select $t-2$ axes to discard temporarily and put $U$ equal to their sum. In $W/U$ the remaining $g+2$ four-spaces are pairwise complementary, a partial spread. Three ordered members may be made $\infty=0\oplus V$, $0=V\oplus0$, and the graph of $I$. Indeed the third projects isomorphically on both of the first two summands. All other members have the form $(x,M_i x)$, with $M_i$ and all differences $M_i+M_j$ invertible. Include $M_1=I$ among these $g$ graphs.
+
+Fix an ordered list of normalized representatives covering all unordered spread orbits under $\mathrm{GL}(8,2)$. Choose an isomorphism carrying the quotient to a representative in the list. This isomorphism determines two surviving sites over the target axes. They may differ from the original axes. Use their four-spaces as the first two systematic sites. Their sum is complementary to $U$ by projection and dimension. On this complement use the prescribed quotient isomorphism and on $U$ choose bases of the discarded summands. This gives an invertible ambient map even if an old graph has become an axis. Use the first projection to parametrize each remaining graph. Its first two blocks are now $I,M_i$. The first graph has invertible blocks in every lower row by the one-block tests. Normalize those rows separately as in Section~2.1, leaving the quotient unchanged. All rows have thereby been placed in one coordinate system.
+
+\subsection{Exact finite statements}
+
+For an ordered representative $M=(M_1,\ldots,M_g)$ let $L(M)$ be the graph with vertices all ordered rows $N$ with $N_1=I$ for which the three rows $\mathbf I,M,N$ pass all square block tests. Here $\mathbf I$ is the constant row of identities. Distinct $N,P$ are adjacent when $\mathbf I,M,N,P$ pass all square block tests. There is no further quotient of vertices. A change of ordered representative gives an isomorphic graph. To see the row dependence explicitly, write the old lifts of quotient sites as $(v_i x,w_i x)$ in $(W/U)\oplus U$, taking the two old axes to have $w_i=0$. If $a,b$ are the new axes, let $R:W/U\to U$ be the unique linear map with $Rv_a=w_a,\ Rv_b=w_b$. Subtract $R$ from the lower component, meaning $(v,w)\mapsto(v,w-Rv)$. Apply the fixed quotient change $Q$ upstairs on the first component. For each other site $i$ the new lower block is
+\[
+ (w_i-Rv_i)(\pi_1 Qv_i)^{-1},
+\]
+where $\pi_1$ is first projection. Normalize the first such block in each lower row. Each component of $R$ depends only on the corresponding row of the $w_i$, and the right factors are fixed in the quotient. This transformation consequently acts row by row and preserves compatibility. Using the inverse quotient map restores the same ordered axes and parameterizations. The only remaining freedom on each lower axis is its basis, fixed by the first block. Thus the action is bijective.
+
+Every actual array yields a clique of size $t-2$. Equal extra rows would give a singular two-row minor. We do not use the converse. A clique only tests minors involving at most two extra rows. Write $e_g$ and $\tau_g$ for the sums of edge and unordered triangle counts over the compatibility graphs $L(M)$, one per frame, respectively.
+
+\begin{lemma}[Classical counts]
+At $g=9$ there are 60 edges in total (C9). At $g=8$ there are 175 triangles in total (C8).
+\end{lemma}
+\begin{proof}[Computational proof]
+The cover and the reconstruction in Appendix A give the following totals. The counts include frames with no vertices.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$g$ & Frames & Empty & Vertices & Edges & Triangles & Edges in no triangle\\
+\midrule
+8 & 1,777 & 1,770 & 12,682 & 175 & 175 & 70\\
+9 & 817 & 813 & 8,416 & 60 & 80 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every unordered pair within a frame is tested. For each edge count its common neighbors with indices below both endpoints. Each triangle contributes once. To obtain the last column remove from the edge set the union of the three edges of each triangle.
+\end{proof}
+
+For these two counts only upper bounds are needed. We next force equality and locate every counted configuration. At $g=7$ we will instead test the larger minors explicitly.
+
+\section{Exhaustion by the projective line}
+
+\subsection{Complement orbits and frames}
+
+Put $m=15-g$, so $m=6$ or $7$ for the two counts. Start with the full projective GRS code of dimension $m+2$. For any $m$-set $D$ of its sites, quotient by those $m$ axes. The shortening argument in Section~2.1 identifies the quotient with the field reduction of the complement on the projective line, since the residual forms have degree one. The lifted code supplies a $K_m$ (a complete graph on $m$ vertices) in the corresponding compatibility graph. Fix one lift for each $D$ considered.
+
+If two complements are binary equivalent as partial spreads, compose the equivalence on both sides with projectivities over $K$ so that three matched points become $\infty,0,1$ in that order. Fixing them forces the map to be $\operatorname{diag}(P,P)$ over $\mathbb F_2$. Thus conjugation by $P$ takes the multiplication matrices at all retained finite slopes to multiplication matrices. There are more than five retained points, so one slope lies outside $\mathbb F_4$. It generates $K$ over $\mathbb F_2$, as does its multiplication matrix as a field algebra. Conjugation therefore normalizes the entire multiplication algebra and acts on it by a field automorphism. Undoing the two projectivities gives an element of $\mathrm P\Gamma\mathrm L(2,16)$ matching the complements and hence their omitted sets. In particular, different orbits of $D$ give distinct frames, so their cliques are counted in separate graphs $L(M)$. No assumption on stabilizers of $D$ enters the clique count.
+
+\subsection{Orbit lower bounds without a classification}
+
+The semilinear group has order $4\cdot17\cdot16\cdot15=16320$. The images of $\mathbb P^1(\mathbb F_4)$ are blocks of size five, exactly one through each triple. Indeed the ambient projective group is sharply transitive on ordered triples, and the subline's projective group is sharply transitive on its own ordered triples. Hence there are $\binom{17}3/\binom53=68$ sublines. They are permuted by field automorphisms as well. Two distinct sublines have union of size at least eight.
+
+For $m=6$, exactly $68\cdot12=816$ sets contain a subline and $12376-816=11560$ do not. For $m=7$, the corresponding counts are $68\binom{12}2=4488$ and $19448-4488=14960$. All orbit sizes divide 16320. A proper divisor is at most 8160, and if smaller is at most 5440. Each of the two subline-free totals needs at least three orbits. Two orbits would require one of size 8160, leaving 3400 or 6800, neither a divisor. The 4488 sets need at least two orbits since 4488 does not divide 16320. This proves lower bounds of four and five orbits respectively.
+
+\subsection{Where saturation is used}
+
+At $g=9$ four distinct frames already supply $4\binom62=60$ edges. By C9 they exhaust the edges. At $g=8$ five distinct frames supply $5\binom73=175$ triangles. By C8 they exhaust the triangles, even though there can be additional edges. An actual four-row lift for $g=9$ or five-row lift for $g=8$ must consequently be a subset of the rows of one of the chosen projective examples. For larger cliques every vertex belongs to an edge or triangle of the required kind, and only one of the chosen complete graphs occurs in its frame.
+
+Selecting a subset of the rows is shortening the full code on the unwanted systematic axes. In particular there are no missing choices of lower components or of a column basis to reconstruct. The normalized rows and systematic columns specify the whole matrix. We obtain GRS for all $t\ge4$ at $g=9$ and all $t\ge5$ at $g=8$, with $t\le m+2$ in either range. The triangle argument cannot be used for $t=4$.
+
+\section{Rigidity and its sharp threshold}
+
+Here is a way to dispense with all larger spread counts. We include the scalar criterion to make precise why the conclusion is GRS even when every local equivalence is initially only binary.
+
+\begin{lemma}[normalized scalar criterion]
+Suppose $t,g\ge2$. A normalized systematic GRS array over $K$ has entrywise reciprocal matrix $B=(1/A_{ij})$ of rank two. Conversely, a normalized scalar MDS array with this property gives a projective GRS code, necessarily $t+g\le17$.
+\end{lemma}
+
+\begin{proof} Write $p_i$ for systematic points, $q_j$ for the other points, and $[p,q]$ for the determinant of their chosen representatives. Lagrange interpolation at the $p_i$ gives
+\[
+ A_{ij}=\frac{\lambda_i\mu_j}{[p_i,q_j]}
+\]
+with nonzero factors depending only on row or column. Indeed evaluate $\prod_{\ell\ne i}[p_\ell,X]$ and divide by its value at $p_i$, allowing also for site multipliers. Thus $B$ has rank at most two by bilinearity. Every $2\times 2$ minor is nonzero since taking reciprocals changes each determinant only by sign and a nonzero factor.
+
+Conversely $B$ has first row and column all ones. Subtract its first row from each other row. The remaining rows with zero first component span a line. Hence $B_{ij}=1+u_i v_j$ with $u_1=v_1=0$. Nonvanishing of the two-row minors forces all $u_i$ distinct and all $v_j$ distinct. Take $p_i=(u_i,1)$ and $q_j=(1,v_j)$. No two points across the two sets coincide since their determinants are nonzero. Their determinants are exactly $B_{ij}$ in characteristic two. The interpolation formula, with arbitrary independent site scalings, realizes $A$. \end{proof}
+
+\begin{lemma}[common field]
+Let $4\le r\le t$ and $7\le s\le g$. If each $r$-row, $s$-column block subarray of an MDS array represents a projective GRS code after adjoining its $r$ systematic columns and making allowed binary changes, the entire code is equivalent to projective GRS.
+\end{lemma}
+
+\begin{proof} Normalize the whole array. For any selected rows and columns containing both first indices, the smaller array inherits the normalization. A permutation in a GRS equivalence can be absorbed into the ordered evaluation set. Write that GRS code systematically on precisely the given axes and normalize it over $K$. By the residual change in Section~2.1, all the original blocks of this patch belong to a single conjugate of the multiplication field inside $\operatorname{End}_{\mathbb F_2}(V)$. In particular this holds even if different patches used different equivalences.
+
+Restrict to patches containing rows 1 and 2 and the first five columns. They cover every block. The five entries in row 2 there are distinct by the two-row tests with row 1. In any one patch some entry generates its field algebra since the proper subfields lie inside the four-element subfield. The binary algebra generated by that fixed matrix has size 16 and lies in every patch field, so all these fields coincide. Conjugate once to ordinary scalar multiplication. Under any patch identification the change of scalar model is a field isomorphism, which preserves reciprocal rank.
+
+Every $3\times3$ minor of the reciprocal matrix on rows $1,2,i$ and columns $1,2,j$ vanishes by Lemma 4.1 on a patch containing these indices. The leading $2\times2$ minor is invertible, so elimination with it gives rank exactly two globally. Apply Lemma 4.1 again. \end{proof}
+
+\subsection{The six-row case}
+
+\begin{lemma}[C7]
+Every six-row, seven-column binary block array satisfying the square block tests gives a code equivalent to projective GRS.
+\end{lemma}
+\begin{proof}[Computational proof]
+Use the quotient in Section~2.2. The graph at $g=7$ is also used for the alternating equations in Section~5. We use its entire edge set before any test of those equations. On the 5,663 frames the 48,648 vertices give 1,190 edges. A six-row array requires four distinct additional rows forming a four-clique. In each compatibility graph orient edges by increasing vertex index. For each edge $a<b$ take every edge $c<d$ inside the common forward neighborhood of $a,b$. This enumerates every four-clique exactly once, by its two smallest vertices.
+
+For each clique stack $\mathbf I,M$ and its four rows in increasing order. Permuting these last rows only permutes axes. For $k=1,\ldots,6$, take every choice of $k$ rows and $k$ graph columns and require binary rank $4k$. The complete test has
+\[
+ \sum_{k=1}^{6}\binom6k\binom7k
+ =42+315+700+525+126+7=1715
+\]
+minors per survivor. Stop at the first failure. The counts below are of labeled choices in the stored frames. Frame identifiers are zero-based in the nine-site cover used for Q7.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Frame & Four-cliques & Singular & Full tests passed\\
+\midrule
+5651--5654 and 5656, each & 70 & 0 & 70\\
+5655 & 126 & 56 & 70\\
+All other frames combined & 0 & 0 & 0\\
+\midrule
+Total & 476 & 56 & 420\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every rejection occurs on three added rows. For instance, vertices $476,954,1940,7561$ of frame 5655 form a clique. Taking the first, second and fourth of these on graph columns $0,3,6$ gives the packed blocks
+\[
+ \begin{pmatrix}33825&42948&19506\\33825&19506&38522\\33825&46495&55880\end{pmatrix}
+ \qquad\text{of binary rank }8<12 .
+\]
+Bit $4i+j$ of each integer is entry $(i,j)$, starting at zero. This minor is invisible in every edge test.
+
+For each survivor take the binary span of the seven matrices of $M$. In each case the span has 16 elements, contains $I$, is closed under multiplication, is commutative and contains the inverse of each nonzero element. This field makes $V$ one-dimensional over it. All blocks lie in its unit group. For the entrywise inverses $B_{ij}$, with array indices starting at one, direct multiplication gives
+\[
+ (B_{22}+I)(B_{ij}+I)=(B_{i2}+I)(B_{2j}+I)
+ \qquad (i\ge3,\ j\ge2).
+\]
+The identity borders and $B_{22}\ne I$ therefore give rank two. A basis for the one-dimensional module identifies the field with ordinary multiplication over $K$. Lemma~4.1 finishes the proof.
+\end{proof}
+
+\subsection{Propagation and sharpness}
+
+\begin{proof}[Proof of Theorem A]
+For $n\ge13$ use duality to put $t\le g$. Then $g\ge7$. Choose $(r,s)=(4,9)$ for $g\ge9$, $(5,8)$ for $g=8$, and $(6,7)$ for $g=7$. In each case $r\le t$. Every such subarray arises by shortening on the other systematic axes and puncturing the other graph sites. Section~3 supplies the first two cases and C7 the third. Apply the common field lemma. In particular, up to duality the splits at 13 are $(4,9),(5,8),(6,7)$ and those at 14 are $(4,10),(5,9),(6,8),(7,7)$. In the balanced case the six-row restrictions can omit any one axis. The common field argument works on their overlaps. Projective evaluation gives $n\le17$, also immediate for $n<13$. Evaluation on the whole line realizes every indicated split of 17.
+
+To see sharpness, write the elements of $K$ in the basis $1,\alpha,\alpha^2,\alpha^3$ with $\alpha^4=\alpha+1$, using these coefficients as bits from low to high. In decimal labels take $[I_4\mid A]$ with
+\[
+ A=\begin{pmatrix}
+ 1&1&1&1&1&1&1&1\\
+ 1&2&3&4&5&6&7&8\\
+ 1&3&4&15&10&14&8&11\\
+ 1&5&10&7&6&2&14&12
+ \end{pmatrix}.
+\]
+The counts of nonsingular minors at orders $1,2,3,4$ are respectively $32,168,224,70$, the full binomial totals. The reciprocal minor on the first three rows and columns $1,2,4$ has determinant $\alpha^2+\alpha^3$ (label 12). In any proposed binary equivalence to GRS, order the evaluation points to absorb the permutation and normalize on these same axes. Section~2.1 forces a simultaneous conjugation. The block for $\alpha$ generates the entire multiplication field, so this conjugation must identify the two field algebras. A field isomorphism preserves the nonzero determinant, contradicting Lemma~4.1. An extension by one scalar site would be GRS up to equivalence by the length-13 case just proved, and puncturing it would preserve that property. Hence this example represents the unique complete 12-arc up to $\mathrm P\Gamma\mathrm L$ in K\'eri's $\mathrm{PG}(3,16)$ table \cite{KET}.
+
+For $t=2$ the nonzero vectors of the $n$ site spaces are disjoint, so $15n\le255$. For $t=3$ shorten once to get $n\le18$. At length 18 take the columns $(1,x,x^2)$ for $x\in K$ together with $(0,0,1)$ and $(0,1,0)$. Any three are independent by Vandermonde, injectivity of squaring, and direct expansion at the special columns. Duality completes the assertion. \end{proof}
+
+
+
+\section{Stabilizers and finite exclusions}
+
+Identify the ququart Pauli labels with $\F_4^2$. Translation by $a$ sends the basis vector at $x$ to the one at $x+a$, and modulation by $b$ multiplies it by $(-1)^{\operatorname{Tr}_{4/2}(bx)}$. The commutator sign of two labels is determined by the trace of their determinant, a nondegenerate binary alternating form. Take the orthogonal sum over all sites. A stabilizer is given by an isotropic binary subspace $S$ with a choice of phases \cite{AK,KKKS,BMS,MC}. Indeed choose a binary basis of $S$ and adjust the phases of its Pauli operators to square to the identity. They commute, and independence excludes nonidentity scalars in the generated group. The average over the group is the joint fixed-space projector. Every nonidentity label has trace zero by translation or character orthogonality, so the projector has rank $4^n/|S|=4^k$. Thus $\dim_2 S=2(n-k)=4t$. For $k>0$, operators outside $S^\perp$ anticommute with a generator, and those in $S^\perp\setminus S$ preserve the code but have trace zero on it by the same averaging argument. The latter labels give the distance by minimum site weight. At $k=0$ use the convention of Section 1.
+
+\subsection{Purity directly from ranks}
+
+Suppose $k>0$ and distance is at least $t+1$. For $|D|=t$ let $r(D)$ be the binary rank of restriction of $S$ to $D$. The space of labels supported in $D$ orthogonal to $S$ has dimension $4t-r(D)$ by nondegeneracy. Every such label belongs to $S$ by distance, and the converse follows from isotropy. The subspace of $S$ supported in $D$ has dimension $4t-r(D^c)$, so $r(D)=r(D^c)$.
+
+Disjoint $t$-sets have equal ranks by applying monotonicity in both directions. For any $j\notin D$ choose a $t$-set $E$ disjoint from $D\cup\{j\}$, possible because $n\ge2t+1$. Then
+\[
+ r(D)\le r(D\cup\{j\})\le r(E^c)=r(E)=r(D).
+\]
+Every added column lies in the span of the columns on $D$. Thus $r(D)=4t$. For $k=0$, the specified minimum weight and $S=S^\perp$ immediately give $4t-r(D)=0$.
+
+Conversely if $S$ is isotropic and every $t$-site projection is bijective, no nonzero element of $S^\perp$ is supported on $t$ or fewer sites. The dual has distance exactly $t+1$ by classical duality and local nondegeneracy. For $k>0$ its words of that weight are outside $S$, whose minimum weight is $g+1>t+1$ when $t>0$. For $k=0$ the spaces agree. The zero stabilizer has distance one. Shortening at any one site for $t\ge1$ yields an isotropic array of dimension $t-1$ over the alphabet with unchanged $g$, since the deleted component was zero. This proves downward closure, including shortening a self-dual endpoint.
+
+\subsection{The alternating equations}
+
+Classical normalization transports the symplectic form at each site to a nonsingular alternating binary form. Conversely every such form admits a symplectic basis by splitting off paired vectors recursively. On a generator $[I\mid A]$ let $K_i$ denote the local Gram matrices of the graph sites and $D_a$ those on the axes, using row-vector symbols. Isotropy is equivalent to
+\[
+ \sum_{i=1}^g A_{ai}K_i A_{bi}^{\mathsf T}=0\quad(a<b),\qquad
+ D_a=\sum_{i=1}^g A_{ai}K_i A_{ai}^{\mathsf T}. \tag{1}
+\]
+All $K_i$ and $D_a$ must be invertible. The off-diagonal equations are homogeneous binary linear equations in $6g$ bits, and the diagonal sums are automatically alternating. A classical equivalence alone need not preserve a fixed symplectic form. Equation (1) retains exactly the required freedom. Explicitly, replacing site columns $C_i$ by $C_i Q_i$ changes the row symbol to $xQ_i$ and the Gram matrix to $Q_i^{-1}K_i Q_i^{-\mathsf T}$, including the analogous transformation for axes. A generator row change acts by congruence on the full zero Gram matrix. The normalization of Sections~2.1--2.3 therefore transports both the array and its local forms even if some axes and graphs exchange roles.
+
+\begin{lemma}[Q7] For $g=7$, for every triangle of Section~2.3, the off-diagonal system (1) for the five rows $\mathbf I,M,N,P,R$ has zero kernel.
+
+\end{lemma}
+\begin{proof}[Computational proof] The quotient enumeration covers 5,663 representatives of nine quotient sites. Its 48,648 labeled rows occupy 214 nonempty graphs $L(M)$. Of 177,378,712 unordered pairs within these graphs, 1,190 pass the four-row tests. They give 580 triangles. Each of the 580 binary matrices with $10\cdot16=160$ rows and $7\cdot6=42$ columns has rank 42. A rank certificate specifies 42 independent equations per triangle. The covering and separate checks are described in Appendix A. \end{proof}
+
+A realization would give such a triangle and a nonzero solution of (1). This rules out $(n,t)=(12,5)$ without requiring that any of those triangles pass the five-row tests. Row permutations only reorder the equations and possibly transpose them.
+
+\begin{lemma}[Q6] For $g=6$ take every vertex $N$ of every compatibility graph $L(M)$. Stack $\mathbf I,M,N$ in that order to form $A$, and take all assignments satisfying (1) with nonsingular forms. Write $B=[I_{12}\mid A]$ on nine sites and define
+\[
+ U_A=\{x\in\mathbb F_2^{24}: A\,\operatorname{diag}(K_1,\ldots,K_6)x^{\mathsf T}=0\}.
+\]
+There are at most three nonzero $x\in U_A$ such that for every four-set $J$ of the nine sites,
+\[
+ (0^{12},x)|_J\ \notin\ \operatorname{rowspan}(B|_J). \tag{2}
+\]
+
+\end{lemma}
+\begin{proof}[Computational proof] On 9,372 eight-site representatives the enumeration gives 80,931 labeled stacks. The $48\times36$ systems have 611,306 kernel vectors in total, counting zero separately on each stack. The nine nonsingularity tests retain 3,413 assignments on 1,338 stacks. Of these assignments 3,397 have no vector satisfying (2), eight have two and eight have three. The two checks, respectively solving for agreement on each four-set and explicitly collecting all restricted old words, agree on every surviving vector. See Appendix A. \end{proof}
+
+To see necessity, suppose a fourth row of blocks existed. Delete its systematic site and omit its four generator rows. This leaves exactly the three-row array with its local forms. Each binary combination of the four omitted rows restricts to $(0^{12},x)$ and has graph part in $U_A$ by the cross equations. Every four-set avoiding the deleted site must support rank 16, so each nonzero combination satisfies (2). Indeed a membership would express the restricted combination as a sum of the twelve old rows there, contradicting their joint independence with the four new rows. The map from four binary coefficients to $x$ has zero kernel since the zero vector belongs to every restricted row space. This forces $2^4-1=15$ distinct nonzero $x$, contrary to Q6. The kernel $U_A$ has dimension 12 since any three graph sites already have rank 12. This argument rules out $(10,4)$ even without imposing the last diagonal equation.
+
+C7 and Q7 use the same graph but different necessary conditions. C7 completes the minor tests for four added rows. Q7 tests the alternating equations already at three added rows. In particular the classical result at length 13 cannot by itself settle the quantum exclusion at length 12.
+
+\subsection{The earlier seven-site exclusion}
+Ball, Moreno and Simoens \cite[Section 5.2 of the preprint]{BMS} excluded $[[7,1,4]]_4$. We give a local computation of this case to keep the numerical proof reproducible.
+
+\begin{lemma}
+There is no binary-additive ququart stabilizer with parameters $[[7,1,4]]_4$.
+\end{lemma}
+\begin{proof}
+Shorten on the third systematic site. The remaining two block rows have graph part $A$ with rows $\mathbf I,M$ on four graph sites. The frame cover for six sites gives 341 cases. Of the $2^6$ alternating matrices, 28 are invertible by testing the four binary columns for independence. Choose any three invertible graph forms. The equation $\sum_i K_i M_i^{\mathsf T}=0$ determines the fourth since $M_4$ is invertible. Check alternation and nonsingularity there and nonsingularity of the two diagonal sums in (1). This gives 1,311 assignments on 245 frames, in accord with the decorated count in \cite{BMS}.
+
+For each assignment let $D=\operatorname{diag}(K_1,\ldots,K_4)$. As for Q6, enumerate the eight-dimensional kernel of $AD$ and retain those $x$ for which $(0^8,x)$ is outside the span of the old rows on every triple of old sites. Its first graph symbol must be nonzero, by taking that site together with both old axes. Any four-space whose nonzero words survive therefore projects bijectively there. Choose basis vectors above the four unit vectors in order, retaining a partial basis precisely when every nonempty sum survives. The resulting $4\times16$ matrices $P$ give exactly the possible extra graph rows before the new axis test. Indeed triples avoiding the new axis have full rank by the sum test, and those meeting it have full rank by the old pair tests.
+
+For each assignment the certificate records counts by rank of $PDP^{\mathsf T}$. Summed over the assignments the counts at ranks $0,2,4$ are $861,0,0$. As a cross-check, try all $28^4$ tuples, then prescribe the first two blocks of $P$ as $I,Z$. Require $Z,Z+I,Z+M_2$ invertible by the first two graph columns. The last two blocks are determined by orthogonality since their stacked old columns are invertible and so are their forms. Reject singular blocks and test all triples by binary elimination. The counts agree for every assignment. The required new axis form would have rank four, which never occurs.
+\end{proof}
+
+\section{Alternating forms on projective GRS checks}
+
+This section proves Theorem C. Absorb GRS multipliers into the local forms and place the evaluation set on the full projective line, putting zero forms at deleted points. Write $\operatorname{Tr}=\operatorname{Tr}_{K/\mathbb F_2}$.
+
+\subsection{Two independent equations}
+
+Every alternating binary form on $K$ has a unique expression
+\[
+ B_{a,b}(u,v)=\operatorname{Tr}\!\left(a(uv^2+u^2v)+buv^4\right),
+ \quad a\in K,\quad b\in\mathbb F_4. \tag{3}
+\]
+The second term vanishes on the diagonal since $bu^5$ belongs to $\mathbb F_4$, where the absolute trace from $K$ vanishes. As a trace pairing against $u$, the coefficient is $av^2+(av)^8+bv^4$. If identically zero in $v$, its degree is at most eight so all coefficients vanish. This proves independence, and the six binary parameters exhaust the dimension of the alternating forms. The form $B_{0,b}$ is nonsingular for $b\ne0$. For $B_{a,0}$ a nonzero radical vector $v$ satisfies $av^2=(av)^8$, equivalently after squaring, $a^2v^4=av$. Thus nonsingularity means precisely that $a$ is nonzero and is not a cube. Put
+\[
+ h(z)=z^5+z^{10}=\operatorname{Tr}_{\mathbb F_4/\mathbb F_2}(z^5).
+\]
+This is 1 on noncubes and 0 on cubes including zero, since the nonzero cubes form the subgroup of order five.
+
+For forms $f,l\in H_{t-1}$, use the evaluation vectors of $sf$ and $rl$ with arbitrary $s,r\in K$. The coefficient paired against $s$ under the trace is
+\[
+ r^2\sum_P a_P f(P)l(P)^2
+ + r^8\left(\sum_P a_P f(P)^2l(P)\right)^8
+ + r^4\sum_P b_P f(P)l(P)^4 .
+\]
+The three powers of $r$ are independent functions on $K$ by degree. Interchanging $f,l$ makes the middle condition redundant. Thus we need exactly the moments against $fl^2$ and $fl^4$ separately, as in \cite[Remark 4.2(b)]{MC}. For $t\ge4$ these products span $H_{3(t-1)}$ and $H_{5(t-1)}$, respectively. Indeed $i+ej$ with $0\le i,j<t$ fills $[0,(1+e)(t-1)]$ for $e=2,4$.
+
+Evaluation of $H_d$ on the line has rank $\min(d+1,17)$ by the root bound up to degree 16 and, for larger degrees, by multiplying each degree-16 point separator by an appropriate power of a form nonvanishing at its site. At $d\le15$ its orthogonal complement over $K$ equals the evaluation of $H_{15-d}$ by the degree-15 sum and dimensions. In particular $b=0$ for $t\ge5$, and also for $t=4$ when even one point is deleted, since then the only possible $b$ would be constant. In these cases the $a_P$ are evaluations of
+\[
+ F\in H_{15-3(t-1)}, \qquad
+ h(F(P))=\begin{cases}1&\text{at a retained point},\\0&\text{at a deleted point}.\end{cases}
+ \tag{4}
+\]
+A deletion requires $F(P)=0$, a stronger condition than the displayed trace value. Negative degree means the zero space. Projectivities are legitimate when normalizing deleted sets. Substitution on the message polynomials gives a bijection, and rescaling the representative at a site multiplies the coefficient $a_P$ of the square twist $uv^2+u^2v$ by a cube (or its inverse). This preserves zeros and the noncube test.
+
+\subsection{Five or more check dimensions}
+
+For $t>6$ there is no nonzero $F$. For $t=6$ it is constant, hence the line is full. A constant noncube works.
+
+For $t=5$ the weight is a nonzero homogeneous cubic. It has at most three deleted points. Moreover
+\[
+ n\bmod 2=\sum_P h(F(P))
+ =\operatorname{Tr}_{\mathbb F_4/\mathbb F_2}\left(\sum_P F(P)^5\right)=0,
+\]
+because $F^5$ is homogeneous of degree 15. In particular this gives a direct obstruction in the full-line case discussed in \cite[Remark 4.2(a)]{MC}. Only lengths 14 and 16 remain.
+
+At length 14 move the deleted triple to $\infty,0,1$. The finite polynomial is $cX(X+1)$ for $c\ne0$. The image of $x^2+x$ is the absolute-trace-zero hyperplane, by the kernel size and trace invariance. It contains $\mathbb F_4$. Its three nonzero subfield elements meet all three cube cosets since their group has order three and the cube group has order five. Some retained value is therefore a cube.
+
+At length 16 move the deletion to infinity. The finite polynomial is $A X^2+B X+C$. A nonconstant one with $AB=0$ has a root. Otherwise its image is an affine binary hyperplane, since the linear part has kernel of size two. Every such hyperplane meets the five nonzero cubes. Indeed a generator of their group has degree four over $\mathbb F_2$ (the order of 2 modulo 5 is four), so its powers span $K$. Their sum is zero. A nonzero binary functional cannot vanish on all five or be 1 on all five, the latter by odd cardinality. This rules out every nonconstant polynomial. A constant noncube on the affine line works, corresponding to $CY^3$.
+
+Finally, all the constant noncubes yield one class for each of the two surviving parameters. Multiplication of every evaluation by $\lambda$ pulls back $B_{a,0}$ to $B_{\lambda^3a,0}$. Squaring symbols pulls it back to $B_{a^8,0}$, interchanging the two noncube cosets, and preserves the evaluation space up to permutation of the sites by Frobenius and squaring coefficients. Composing these isometries between spaces equipped with their local forms with the original local identifications gives symplectic maps on the fixed Pauli spaces. This proves uniqueness for label spaces and does not assume that arbitrary classical changes are Clifford operations.
+
+\subsection{The degree-six obstruction at length 14}
+
+For $t=4$ delete $\infty,0,1$. Here $F$ of (4) dehomogenizes to a polynomial of degree at most five, zero at 0 and 1. We give a finite coefficient identity to exclude this case. It is independent of the spread computation.
+
+Use $K=\mathbb F_2[\alpha]/(\alpha^4+\alpha+1)$, encoding $\sum_{j=0}^3 e_j\alpha^j$ by the integer $\sum e_j2^j$. Integer ranges below denote these labels. Put
+\[
+ R=K[z_2,z_3,z_4,z_5]/(z_i^{10}+z_i^5+1 : i=2,3,4,5),\qquad
+ L_x=\sum_{i=2}^5 z_i\prod_{\substack{0\le j\le5\\j\ne i}}\frac{x-j}{i-j}.
+\]
+Differences are in $K$. For a putative $F$, substitution $z_i=F(i)$ defines a map $R\to K$ by the noncube condition. Interpolation gives $L_x\mapsto F(x)$. Thus (5) would give $0=1$ after substitution.
+\[
+ \prod_{x=6}^{15}\big(L_x^5+L_x^{10}\big)=0. \tag{5}
+\]
+
+Here are full finite arithmetic instructions for (5), implemented in the arithmetic checker. Write $T_e(f)$ for multiplication by $L_x^e$ at the current step. Use coefficient arrays indexed by four exponents from 0 to 9.
+
+\begin{small}
+\Needspace{14\baselineskip}
+\begin{verbatim}
+f = 1
+for x = 6,...,15 in label order
+    c[i] = coefficient of z_i in L_x
+    T_e(f), for e in {1,2,4,8}, is formed as follows
+        start with a zero output
+        for each term a*z^u and each i
+            d = u[i]+e
+            if d >= 15 then d = d-15
+            for b in ({d} if d<10 else {d-5,d-10})
+                add a*c[i]^e to the output at u with u[i] replaced by b
+    f = T_4(T_1(f)) + T_8(T_2(f))
+    count nonzero coefficients of f
+\end{verbatim}
+\end{small}
+
+The counts in order are $28,280,1129,1740,1892,1877,1879,1852,1863,0$. These operations use only Frobenius, $z_i^{10}=z_i^5+1$ and its consequence $z_i^{15}=1$. The largest intermediate exponent is 17. This completes the finite identity and Theorem C.
+
+\section{Endpoints and first obstructions}
+
+\subsection{Positive witnesses}
+
+
+Use the encoding in Section~6.3. Let $E_t(S)$ have columns $(1,x,\ldots,x^{t-1})^{\mathsf T}$ at $x\in S$, and $\infty$ denote the last unit column. Write $N=(0,1,0)^{\mathsf T}$ for $t=3$. Use $H$ to indicate $B_{0,1}$ and $S(a)$ to indicate $B_{a,0}$ at each site. In the following table $D_j$ means the labels $0,\ldots,j-1$, $L=K\cup\{\infty\}$, and $\mu_5$ is the subgroup of order five. Numerical field coefficients and matrix entries in this subsection are field labels. In particular $2=\alpha$, including in $x^4+x+2$. Exponents are ordinary integers.
+At $g=14,15$ the displayed polynomial gives the coefficient on finite sites. Use $S(2)$ on each additional column.
+\begin{center}
+\small
+\begin{tabular}{rllll}
+\toprule
+$g$ & $(n,k,d)$ & Columns & Forms & Parameter source\\
+\midrule
+1 & $(2,0,2)$ & $(1,1)$ & $H$ & Bell pair \\
+2 & $(4,0,3)$ & $E_2(\mathbb F_4)$ & $H$ & \cite{GR,BMS} \\
+3 & $(6,0,4)$ & $E_3(\mathbb F_4\cup\{\infty\}),N$ & $S(2)$ & \cite{GR} \\
+4 & $(6,2,3)$ & $E_2(\{0\}\cup\mu_5)$ & $S(2)$ & \cite{GR} \\
+5 & $(10,0,6)$ & $G_{10}$ & $H$ & \cite{GR,HG} \\
+6 & $(9,3,4)$ & $G_9$ & $H$ & \cite{GR} \\
+7 & $(11,3,5)$ & $G_{11}$ & $H$ & \cite{SQ} \\
+8 & $(12,4,5)$ & $E_4(D_{12})$ & $S(U(x))$ & twist of \cite{MC} \\
+9 & $(13,5,5)$ & $E_4(D_{13})$ & $S(W(x))$ & twist of \cite{MC} \\
+10 & $(13,7,4)$ & $E_3(D_{13})$ & $S(W(x))$ & drop one row \\
+11 & $(17,5,7)$ & $E_6(L)$ & $S(2)$ & \cite{MC} \\
+12 & $(16,8,5)$ & $E_4(K)$ & $S(2)$ & \cite{MC} \\
+13 & $(17,9,5)$ & $E_4(L)$ & $H$ & \cite{GR,MC} \\
+14 & $(17,11,4)$ & $E_3(L)$ & $S(2(x^3+x+1)^3)$ & \cite{MC} \\
+15 & $(18,12,4)$ & $E_3(L),N$ & $S(2(x^4+x+2)^3)$ & \cite{GR,MC} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The source column concerns parameters or the construction method. Huber and Grassl \cite[Table 3]{HG} credit Rains for $[[6,0,4]]_4$. For length ten, Grassl and R\"otteler credit Grassl and Gulliver and Huber and Grassl cite Gulliver, Kim and Lee. The exact representative matrices used below are identified in the data statement.
+The short weights are
+\[
+ U(x)=11+x+6x^2+7x^4,\qquad
+ W(x)=13+14x+14x^2+5x^3+8x^4+11x^5 .
+\]
+In label order the values of $U$ are four copies each of $11,13,6,0$ in successive groups. Those of $W$ are
+\[
+ (13,11,5,5,2,7,7,4,14,11,5,6,6,0,0,0).
+\]
+All nonzero entries have $h=1$. The moments on $K$ vanish by degree, since the product degrees are at most $5+9=14$. Removing zero sites is legitimate. Restricting to degree two on the same 13 affine sites preserves isotropy and the MDS property.
+
+Here are the three other generators, with entries in field labels. Sanchez \cite{SQpaper} identifies the columns of $G_{11}$ with the second of the three complete 11-arcs in K\'eri's classification in $\mathrm{PG}(3,16)$.
+\[
+ G_9=\begin{pmatrix}
+ 2&0&0&1&1&4&2&2&1\\
+ 0&1&0&1&6&14&1&6&13\\
+ 0&0&2&1&13&15&12&7&4
+ \end{pmatrix},
+\]
+\[
+ G_{10}=\left[I_5\ \middle\vert\ \begin{matrix}
+ 1&1&1&1&1\\1&3&7&10&15\\1&6&5&8&10\\1&9&13&6&3\\1&13&14&5&7
+ \end{matrix}\right],\qquad
+ G_{11}=\left[I_4\ \middle\vert\ \begin{matrix}
+ 1&1&1&1&1&1&1\\1&2&8&15&3&14&9\\1&8&15&2&14&9&3\\1&15&2&8&9&3&14
+ \end{matrix}\right].
+\]
+For each $G$, $G(G^{(4)})^{\mathsf T}=0$ where the power acts entrywise. The numbers of full-rank maximal column sets are $84,252,330$, respectively, the three binomial totals. These small arithmetic assertions can be reproduced by taking all ordered pairs of rows for the Gram entries, then for each subset of $t$ columns pivoting in each column and clearing below, with pivot inverse $z^{14}$. Appendix A describes the additional binary checks.
+
+For the other rows, interpolation or the hyperoval calculation of Section~4 gives the minors. We detail the moment checks. At $g=1$ the two forms cancel. At $g=2$ the fourth power is the identity on $\mathbb F_4$ and the sums through degree two vanish. At $g=3$ the exponents $i+2j$ for $0\le i,j\le2$ contribute nonzero finite sums only at 3 and 6. The unique pairs there are $(1,1)$ and $(2,2)$, canceled by $N$ and $\infty$. At $g=4$ the positive powers through three sum to zero on $\mu_5$ and the constant sum over six sites vanishes. For $g=11,12,13$ use respectively the degree-15 projective sum, the finite sums through degree nine, and the degree-15 projective sum.
+
+At $g=14$ the cubic $x^3+x+1$ is irreducible over $\mathbb F_2$ and has no root in $K$. Its cube times 2 has degree nine and leading coefficient 2, so use homogeneous degree $9+6=15$. At $g=15$, $x^4+x$ lies in $\mathbb F_4$ and $2$ does not. Put $R=x^4+x+2$. In $R^3=R^2R$ the coefficients in degrees 9 through 12 are $1,0,0,1$. Finite power sums for $R^3 x^{i+2j}$ involve only degree 15 since the degree is at most 18. Again only the exponents 3 and 6 contribute, canceled by the two extra sites as in \cite[Remark 4.2(c)]{MC}. A nonzero cube times 2 is always a noncube.
+
+For all $g\ge1$, $t=1$ may also be realized by constant words with forms $B_{0,b_i}$, $b_i\in\mathbb F_4^\times$ summing to zero. Use equal pairs and, for odd length, one triple of distinct nonzero elements. For $t=0$ use the zero stabilizer.
+
+\subsection{Closing the spectrum}
+
+By Section~5 it suffices to rule out the first missing $t$ for each $g$ where $T(g)<g$.
+
+\begin{center}
+\small
+\begin{tabular}{rll}
+\toprule
+$g$ & First missing $(n,t)$ & Obstruction\\
+\midrule
+4 & $(7,3)$ & Section~5.3 and \cite{BMS} exclude $[[7,1,4]]_4$ \\
+6 & $(10,4)$ & Q6 and (2) \\
+7 & $(12,5)$ & Q7 and (1) \\
+8 & $(13,5)$ & C8 gives GRS, then Theorem C \\
+9 & $(14,5)$ & C9 gives GRS, then Theorem C \\
+10 & $(14,4)$ & Theorem A (via C9) gives GRS, then (5) \\
+11 & $(18,7)$ & Theorem A (via C9) gives the length ceiling \\
+12 & $(17,5)$ & Theorem A (via C9) and the parity obstruction \\
+13 & $(18,5)$ & Theorem A (via C9) gives the length ceiling \\
+14, 15 & $(18,4),(19,4)$ & Theorem A gives $n\le17$ for $t=4$ \\
+$\ge16$ & $(g+2,2)$ & $15(g+2)\le255$ would require $g\le15$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $g=1,2,3,5$ the threshold is already the domain maximum. The packing argument is also consistent with the general $n+k$ bound \cite[Theorem 10]{HG}. This proves Theorem B. In particular with $k=0$ the lengths are $2,4,6,10$. In this model all equality cases with $n>10$ and $d\ge6$ have the two parameter sets of Theorem C and are unique as label spaces up to the indicated symplectic equivalence. This last deduction uses Theorem A at $g=11$.
+
+\subsection{The four decisions supplied by Q6 and Q7}
+
+The two finite exclusions settle the four parameters
+\[
+ [[10,2,5]]_4,\quad [[12,2,6]]_4,\quad [[13,1,7]]_4,\quad [[14,0,8]]_4 .
+\]
+Q6 excludes the first. Q7 excludes the second. A code at the third or fourth would shorten once or twice, respectively, to the second at fixed $g=7$. This includes the self-dual case since Section~5.1 applies before and after shortening. None of these conclusions requires that every clique lift to a full MDS array.
+
+Huber and Grassl \cite[Table 3]{HG} already exclude the two higher entries at $g=6$. We give the two-copy argument for this instance of the shadow inequality, following the framework of Rains \cite{Sh} and its application to general local dimensions in \cite{HG}. For the normalized code projector $\rho$, the purity on $j$ sites is $4^{-\min(j,2g-j)}$. To see it, expand $\rho$ as $4^{-n}$ times the sum of the stabilizer operators. Only those supported on the $j$ sites survive the partial trace, and Pauli orthogonality gives their number times $4^{-j}$ for the purity. Restriction to the complementary $n-j$ sites has rank $4\min(t,n-j)$ by the MDS property, so the number is $16^{\max(0,j-g)}$. Now the product of $I-\mathrm{Swap}_i$ on two copies over all sites is positive semidefinite since the factors commute. Its expectation in $\rho\otimes\rho$ is the alternating sum of these purities by the swap identity. At $g=6$, multiplying by $4^6$ gives
+\[
+ \sum_{j=0}^n(-1)^j\binom nj4^{6-\min(j,12-j)}
+ =-162\quad(n=11),\qquad -324\quad(n=12),
+\]
+a contradiction in either case. Together the positive endpoints, shortening and the first obstructions give precisely the 36 pairs with $d\ge3$ counted in Section~1.
+
+\section{Scope of the results}
+Theorem A concerns integral symbol dimensions and arbitrary independent binary changes of alphabet. A general nonlinear code need not have any of the column spaces used in the proof. The counterexample at length 12 concerns the uniform GRS threshold. It leaves open here the range of parameters admitting codes inequivalent to any field-linear code. In the quantum problem, a binary basis change need not preserve commutation. The uniqueness assertion in Theorem C is for stabilizer label spaces with GRS checks in its stated range. The spectrum counts parameters, without classifying all stabilizers at those parameters or excluding nonadditive quantum codes.
+
+\appendix
+\section{Verification of the finite lemmas}\label{app}
+The three classical cases and the Q6 and Q7 exclusions use the checks below. Section~5.3 gives the additional seven-site computation. We describe the checks on the archived data and how the data are produced. The graph searches cover disjoint ranges. The code in \texttt{classical/} constructs graphs at $8\le g\le13$ and the code in \texttt{quantum/} at $g=6,7$. Each range has a separate generator and checker. The two searches use independent numbering and opposite bit orders for matrices. The classical test C7 reuses the verified Q7 graph before any alternating constraints are imposed.
+
+\subsection{Covering the quotients}
+Call an ordered presentation of a partial spread with the distinguished triple fixed a frame. Start with the unique triple. On every frame try all $2^{16}$ binary matrices $X$, retaining those for which $X+A$ is invertible for every old finite slope $A$, including $0$ and $I$. Equivalently start with the 5,824 invertible matrices for which $X+I$ is invertible. The vertical space forces any new member to be a graph. Conversely these differences ensure disjointness. Remove any member of an arbitrary larger partial spread. An isomorphism of the remaining spread to a stored frame carries the removed member to one of the extensions. Thus induction gives coverage if every extension has a verified map onto a frame of the next size. The checkers also require an incoming map at every target.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Sites & Maps & Frames & Sites & Maps & Frames\\
+\midrule
+4&5,824&3 &10&17,104&1,777\\
+5&4,800&22 &11&7,478&817\\
+6&9,400&341 &12&3,597&376\\
+7&33,472&3,731 &13&1,574&190\\
+8&81,294&9,372 &14&636&73\\
+9&51,453&5,663 &15&219&34\\
+\bottomrule
+\end{tabular}
+\end{center}
+The classical check runs through 15 sites, the quantum check through nine. Both modes of the verifier compare the numbers of maps and frames at the six shared sizes, four through nine. This comparison concerns counts only. Each checker must also reject a copy of its input with one extension map removed. In the latter each record supplies the four blocks of an ambient binary map. The checker verifies bijections on the 15 nonzero points of each member and on the set of members. Two complementary spaces mapping onto two complementary spaces ensure invertibility.
+
+In the classical check let $V_i$ be the column parametrization of site $i$. Put $L_i(x,y)=y+M_i x$ at a finite site and $L_i(x,y)=x$ at the vertical. To normalize target sites $a,b,c$, use the two components
+\[
+ (L_bV_c)^{-1} L_b,\qquad (L_aV_c)^{-1} L_a .
+\]
+The kernels are complementary and the components agree on $V_c$. The witness specifies $a,b,c$ and a matrix $P$. With the stored convention the checker conjugates all source slopes by $(L_bV_c)^{-1}P$ and compares the resulting sets. Indeed using $L_b$ itself as first component would multiply both components by $L_bV_c$, giving the stored conjugator $P$.
+
+For separation, at every ordered triple tabulate the multiplicative orders of the normalized graph slopes. Simultaneous conjugation preserves this histogram. Compare the sorted multisets of histograms. For tied frames fix the source triple and try every target triple with matching histogram, testing all 20,160 invertible binary changes grouped by the image of the fourth slope. This excludes duplicates in the classical frames. In the quantum search the generator canonicalizes the frames. Its checker verifies coverage without testing separation. Coverage alone suffices for the upper bounds and the quantum exclusions.
+
+The generators accelerate comparisons by coloring four-sets. The fourth slope after fixing three members is taken up to conjugation, inversion and addition of $I$. These operations cover adjacent swaps of the four members, by exchanging axes, shearing, or normalizing the fourth member in place of the third. Incidence counts of the colors distinguish candidate roots. The classical generator tests actual conjugacies on ties. The quantum generator tries tied roots and conjugators attaining the least fourth slope, sorting the other slopes. The verification of the maps does not rely on these choices.
+
+\subsection{Reconstructing all rows}
+Let $M_i,N_i$ denote a finite slope and its bottom block, with $M_i=N_i=0$ at the horizontal. The vertical also has bottom block zero. Given two previous members $i,j$, subtract the unique linear map on the quotient agreeing with both prescribed bottom blocks. Its value at a new graph $k$ is
+\[
+ N_i+(N_i+N_j)(M_i+M_j)^{-1}(M_i+M_k)
+\]
+for two finite members, and $N_j$ if $i$ is vertical. This follows by decomposing $(x,M_kx)$ in the two spaces. The triple is direct precisely when the difference of $N_k$ and that value is invertible. Triples through the separate bottom axis are automatic. The generators intersect the admissible sets for all earlier pairs and branch on all surviving blocks. They use bit masks, with reuse of identical prefixes in the classical calculation and conjugate block domains in the quantum one.
+
+The quantum generator's frame index bound of 100,000 is inactive since there are at most 9,372 targets per size. The classical generator runs with its frame limit disabled. The classical checker builds the rows another way. At site $k$ after the diagonal try every $N_k$ with invertible differences from $0,I,M_k$. This tests triples with two of the three anchors. For two such sites require invertible differences in each of the three entries
+\[
+ N_k,\qquad N_kM_k^{-1},\qquad (N_k+I)(M_k+I)^{-1}.
+\]
+These are the slopes after projecting off the vertical, horizontal or diagonal, respectively. Binary elimination tests the remaining triples. This procedure extends each prefix exactly once per viable next block and compares the complete ordered rows and counts, including zero counts.
+
+The quantum checker chooses one incoming arrow per target, using the smallest available parent list. Begin with bottom blocks $0,0,I$ at the triple. For each parent lift and each old pair, decode all 256 vectors of the sum. If $V_k z=V_i u+V_j v$ with $z\ne0$, the new block must satisfy $N_k z\ne N_i u+N_j v$. These are exactly the triple tests above. Choose the images of four basis vectors in order and test each nonzero sum as soon as determined. Reparametrize by the arrow, clear the two target axes and normalize at the diagonal. Pulling back any target lift proves exhaustiveness even for a single chosen arrow. The checker rejects repeated rows and compares the sorted lists. The successive totals at sizes four through nine are
+\[
+ 4{,}800,\quad954{,}072,\quad1{,}387{,}639,\quad308{,}690,\quad80{,}931,\quad48{,}648 .
+\]
+
+\subsection{Edges and decorations}
+For a pair of bottom rows, minors using at most one have already passed. The classical generator eliminates two sites in each four-set as above. On the other two sites the two residual blocks $U_j,W_j$ have $U_j$ invertible by the triple test. The remaining test is invertibility of the difference of the two slopes $W_j U_j^{-1}$. The checker instead eliminates every square minor containing both added rows, of sizes two through four in blocks.
+
+As a further check, in each classical frame having edges, take the triangle vertices for $g=8$ and the edge endpoints otherwise. They form a complete graph of size $15-g$. Generate the binary span of the slopes $M_j$ and verify closure, commutativity, the identity and inverses for all nonzero elements, giving a field of order sixteen. Put $x_j=M_j^{-1}$. For each selected row $N$ the computation finds a pole $z$ satisfying $(x_j+z)N_j=I+z$ for every $j$. The $x_j$, the poles and zero partition the field. Thus the reciprocal rows are affine functions of $x_j$ and span dimension two, in agreement with Lemma~4.1. For $g=8$ the five frames with triangles each have 35 triangles and 21 edges in triangles. Their total edge counts in frame order are $33,39,29,33,41$, leaving $12+18+8+12+20=70$ further edges.
+
+For Q7 the generator uses block elimination in increasing minor size. Earlier smaller tests guarantee the necessary pivots. For rows $N,P$ and columns $i,j$, the checker first requires
+$N_i^{-1}N_j+P_i^{-1}P_j$ invertible by elimination on column $i$. It tests the larger minors by binary ranks and checks every retained stack again on all its square minors. Thus each candidate pair must pass 21 two-row, 70 three-row and 35 four-row tests. Either calculation may stop on a failed minor. Joining edges $(i,j),(j,k)$ with $i<j<k$ and checking $(i,k)$ counts each triangle once, as does intersecting the earlier neighbors when an edge closes. The six nonzero triangle counts for Q7, in frame order, are $88,80,96,96,116,104$.
+
+For both alternating systems the generator eliminates equations and the checker eliminates columns, tracking their dependencies. For Q7 the rank records also identify a square nonsingular minor. Order block-row pairs lexicographically and entries within each block by rows. For scalar rows $x,y$ of two blocks the coefficient at position $a<b$ of the same site form is $x_a y_b+x_b y_a$. Scanning the 160 equations in order, retain the indices that increase rank. Each record agrees on all 42 indices.
+
+For Q6 the frequencies of kernel dimensions zero through ten, before imposing nonsingularity, are
+\[
+ 37{,}404,\ 6{,}747,\ 25{,}376,\ 1{,}703,\ 6{,}550,\ 292,\ 2{,}412,\ 145,\ 194,\ 4,\ 104.
+\]
+Enumerate every binary combination of a kernel basis. Test each graph form and each recovered axis form. For a retained assignment, the generator solves for combinations of the bases of $U_A$ and of the old rows agreeing on each of the 126 four-sets. It marks every agreeing kernel index. The checker instead lists the 4,096 old words, marks their 16-bit restrictions on each four-set and discards matching candidates among the 4,096 kernel vectors. It compares the full assignments and surviving vectors. A separate Cauchy array supplies a positive control with 15 escapes for the geometric test alone.
+
+\subsection{Additional classical checks}
+For C7 the checker reads the nine-site frames, rows and edges verified in the Q7 calculation. It prepends the implicit identity to each slope list and each added row. It expands the chosen blocks into binary rows, reducing each row at its highest occupied bit against the preceding pivots. It records the first deficient restriction and rank, or checks the multiplication field and reciprocal identities of Section~4 and records the reciprocal rank. The resulting record identifies all four vertices for every candidate. Both verification modes reconstruct it. The sharpness calculation takes the columns of multiplication by $a$ to be the binary expansions of $a\alpha^j$ for $0\le j<4$. It uses the same binary ranks and also expands the indicated reciprocal determinant over all six permutations. A singular four-by-four control with every proper square minor invertible checks that the largest order is reached.
+
+\subsection{Reproduction and dependencies}
+The companion archive includes the source, records and digests. In its root run \texttt{python3 verify.py}. This compiles both implementations in separate temporary directories, regenerates and compares the records and runs the certificate checks. The option \texttt{-{}-check} omits generation. It still verifies all extension maps and reconstructs the lifts, compatibility graphs and alternating tests. The spectrum comparison imports field operations and endpoint data from \texttt{check.py}. It checks the threshold row and endpoint triples in the source. Neither mode enumerates arbitrary quantum codes. The reduction to these finite checks is mathematical.
+
+For Section~\ref{sec:comparison} the verifier counts full-degree orbits for both ground fields. It tests the product identity on all pairs in $K$ for both choices of $c$, forms the products of the sixteen binary basis words of the evaluation code before and after the change, and computes the binary ranks with and without the changed coordinate.
+
+The arithmetic program also expands each endpoint on the binary basis $1,\alpha,\alpha^2,\alpha^3$, checks all pairings and ranks every required coordinate restriction over both fields. It computes the two orbit lower bounds, the shadow sums and the coefficients in (5). A second calculation of (5) substitutes $F=X(X+1)G$ with the sixteen binary coefficients of a cubic $G$ as variables. Since $h$ is quadratic over $\F_2$ by the Frobenius formula, its values on basis vectors and pairs determine every term. Multiplying all fourteen indicators with binary variables idempotent gives the zero polynomial. The two arithmetic checks share authorship. As a direct comparison the verifier also tests all $16^4$ cubics, both as homogeneous weights for $t=5$ and as factors of $X(X+1)$ in the normalized $t=4$ case. For $t=6$ it tests the constants. The verifier shortens the endpoint matrices by eliminating the first symbol, dropping the corresponding pivot row, site and form, and repeating. In total it checks 28,865 maximal binary block restrictions across the 36 witnesses with $d\ge3$.
+
+The trusted computing base includes the finite algorithms and implementations, record parsing, exact integer and bit operations, Python and its standard library, the C++17 compiler and runtime, the operating system and hardware. Timings have no mathematical role. Hashes detect changes relative to the supplied manifest. The earlier seven-site exclusion of \cite{BMS} is recomputed in Section~5.3. The checks are not proof-assistant formalizations.
+
+\section*{Data availability and acknowledgments}
+The accompanying verification package contains the full data used in the classical and quantum calculations, the endpoint matrices and the distance-three-and-higher table. The matrices at lengths nine and ten are transcribed from CertBounds \cite{CB}, and the length-eleven matrix is from \cite{SQ}. The paper and data are available under CC BY 4.0, with the software under the MIT license as detailed in the archive.
+
+\noindent Release \texttt{v1.0.0} is available at
+\href{https://github.com/Brsanch/ququart-singleton-spectrum/releases/tag/v1.0.0}{Brsanch/ququart-singleton-spectrum}
+and archived at \doi{10.5281/zenodo.25223057}.
+
+\paragraph{Use of AI tools.} OpenAI Codex assisted with mathematical development, programming, verification, literature searches and drafting. Qwen assisted with preliminary prose. Google Gemini via Antigravity provided critical reading of earlier material. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{AB} S.~Adriaensen and S.~Ball,
+On additive MDS codes with linear projections,
+\emph{Finite Fields Appl.} \textbf{91} (2023), 102255.
+\doi{10.1016/j.ffa.2023.102255}.
+
+\bibitem{AL} T.~L.~Alderson,
+Extending MDS codes,
+\emph{Ann. Comb.} \textbf{9} (2005), no.~2, 125--135.
+\doi{10.1007/s00026-005-0245-7}.
+
+\bibitem{AK} A. Ashikhmin and E. Knill.
+Nonbinary quantum stabilizer codes.
+\emph{IEEE Transactions on Information Theory} 47(7) (2001), 3065--3072.
+\doi{10.1109/18.959288}.
+
+\bibitem{BGL} S.~Ball, G.~Gamboa and M.~Lavrauw,
+On additive MDS codes over small fields,
+\emph{Adv. Math. Commun.} \textbf{17} (2023), no.~4, 828--844.
+\doi{10.3934/amc.2021024}. Preprint \arx{2012.06183}.
+
+\bibitem{BMS} S.~Ball, E.~Moreno and R.~Simoens,
+Stabilizer codes over fields of even order,
+\emph{IEEE Trans. Inform. Theory} \textbf{71} (2025), no.~5, 3707--3718.
+\doi{10.1109/TIT.2024.3454480}. Preprint \arx{2401.06618}.
+
+\bibitem{BYS} A.~K.~Bhagat, A.~Yadav and R.~Sarma,
+New Constructions of Additive MDS TRS Codes,
+\arx{2608.18904v1} (2026).
+
+\bibitem{GR} M.~Grassl and M.~R\"otteler,
+Quantum MDS codes over small fields,
+in \emph{2015 IEEE International Symposium on Information Theory (ISIT)},
+2015, 1104--1108.
+\doi{10.1109/ISIT.2015.7282626}. Preprint \arx{1502.05267}.
+
+\bibitem{HG} F.~Huber and M.~Grassl,
+Quantum codes of maximal distance and highly entangled subspaces,
+\emph{Quantum} \textbf{4} (2020), 284.
+\doi{10.22331/q-2020-06-18-284}.
+
+\bibitem{KE} G.~K\'eri,
+Types of superregular matrices and the number of $n$-arcs and complete $n$-arcs in $\mathrm{PG}(r,q)$,
+\emph{J. Combin. Des.} \textbf{14} (2006), no.~5, 363--390.
+\doi{10.1002/jcd.20091}. Correction, \textbf{16} (2008), no.~3, 262.
+\doi{10.1002/jcd.20181}.
+
+\bibitem{KET} G.~K\'eri,
+\href{https://old.sztaki.hu/~keri/n-arcs/index.htm}{$n$-arcs and complete $n$-arcs in $\mathrm{PG}(r,q)$},
+tables for $q=16$, $r=3,4,5$, accessed December 14, 2026.
+
+\bibitem{MLD} J.~Ma, J.~Liu and Y.~Ding,
+New families of additive non-Reed-Solomon MDS codes,
+\emph{Finite Fields Appl.} \textbf{113} (2026), 102829.
+\doi{10.1016/j.ffa.2026.102829}.
+
+\bibitem{MLDc} J.~Ma, J.~Liu and Y.~Ding,
+Corrigendum to \textquotedblleft New families of additive non-Reed-Solomon MDS codes\textquotedblright{}
+[Finite Fields Appl.\ 113 (2026) 102829],
+\emph{Finite Fields Appl.} \textbf{114} (2026), 102846.
+\doi{10.1016/j.ffa.2026.102846}.
+
+\bibitem{KKKS} A. Ketkar, A. Klappenecker, S. Kumar and P. K. Sarvepalli.
+Nonbinary stabilizer codes over finite fields.
+\emph{IEEE Transactions on Information Theory} 52(11) (2006), 4892--4914.
+\doi{10.1109/TIT.2006.883612}.
+
+\bibitem{MC} G.~McGuire,
+Quantum MDS codes with $d>q+1$,
+\arx{2612.17724}, version 1, December 10, 2026.
+
+\bibitem{MON} G.~Monzillo, T.~Penttila and A.~Siciliano,
+Classifying pseudo-ovals, translation generalized quadrangles, and elation Laguerre planes of small order,
+\emph{Des. Codes Cryptogr.} \textbf{92} (2024), no.~8, 2183--2196.
+\doi{10.1007/s10623-024-01385-y}.
+
+\bibitem{PS} F.~Pavese and P.~Santonastaso,
+On pseudo-arcs from normal rational curve and additive MDS codes,
+\emph{Math. Proc. Cambridge Philos. Soc.}, First View (2026), 1--30.
+\doi{10.1017/S0305004126102308}.
+
+\bibitem{R} E. M. Rains. Nonbinary quantum codes.
+\emph{IEEE Transactions on Information Theory} 45(6) (1999), 1827--1832.
+\doi{10.1109/18.782103}. Numbering from arXiv:quant-ph/9703048.
+
+\bibitem{Sh} E. M. Rains. Quantum shadow enumerators.
+\emph{IEEE Transactions on Information Theory} 45(7) (1999), 2361--2366.
+\doi{10.1109/18.796376}.
+
+\bibitem{RS} R.~M.~Roth and G.~Seroussi,
+On generator matrices of MDS codes (Corresp.),
+\emph{IEEE Trans. Inform. Theory} \textbf{31} (1985), no.~6, 826--830.
+\doi{10.1109/TIT.1985.1057113}.
+
+\bibitem{CB} B.~Sanchez, \emph{CertBounds: machine-checked bounds for quantum error-correcting codes}, v1.1.0 (2026), \doi{10.5281/zenodo.25200278}. Generator data for $[[9,3,4]]_4$ and $[[10,0,6]]_4$,
+\href{https://github.com/Brsanch/certbounds/tree/ae00c0e5df668ac262ac23dffca15e0577d2511d}{revision \texttt{ae00c0e5}} (2026).
+
+\bibitem{CBs} B.~Sanchez,
+\emph{Additive ququart Singleton exclusions}, CertBounds,
+\href{https://github.com/Brsanch/certbounds/blob/b199406d12561f427cc545935647b7ef9bf056a0/docs/design/ququart_spectrum.md}{revision \texttt{b199406d}} (2026).
+
+\bibitem{SQpaper} B.~Sanchez,
+\emph{Existence and Sporadic Non-GRS Construction of $\F_{16}$- and $\F_4$-Linear Ququart Quantum MDS Codes},
+preprint, version 1.0.4, Zenodo (2026).
+\doi{10.5281/zenodo.24689941}.
+
+\bibitem{SQ} B.~Sanchez,
+\emph{Existence and Sporadic Non-GRS Construction of $\F_{16}$- and $\F_4$-Linear Ququart Quantum MDS Codes (Code, Verifiers, and Proof Certificates)},
+version 1.0.3, Zenodo (2026).
+\doi{10.5281/zenodo.24615741}.
+\end{thebibliography}
+\end{document}
