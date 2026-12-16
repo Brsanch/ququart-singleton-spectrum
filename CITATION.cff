@@ -1,28 +1,36 @@
 cff-version: 1.2.0
-message: "Please cite the manuscript and identify the verification version used."
-title: "Binary-additive MDS codes on sixteen symbols and the ququart Singleton spectrum"
+message: Please cite the manuscript and identify the verification version used.
+title: Binary-additive MDS codes on sixteen symbols and the ququart Singleton spectrum
 type: software
-version: "1.0.0"
-doi: "10.5281/zenodo.25223057"
-date-released: "2026-12-14"
-repository-code: "https://github.com/Brsanch/ququart-singleton-spectrum"
+version: 2.0.0
 authors:
+- family-names: Sanchez
+  given-names: Bryan
+  orcid: https://orcid.org/0009-0000-6080-5407
+license:
+- MIT
+- CC-BY-4.0
+keywords:
+- additive MDS codes
+- partial spreads
+- ququart stabilizers
+- local equivalence
+- generalized Reed-Solomon codes
+abstract: Sharp thresholds 12 for field linearity and 13 for projective GRS, length at most 17, for binary-additive MDS codes on sixteen symbols with
+  integral dimension and codimension at least four. All 21 length-twelve classes and the 36 unassisted binary-additive ququart Singleton parameter
+  pairs at distance at least three.
+date-released: '2026-12-15'
+doi: 10.5281/zenodo.25264295
+repository-code: https://github.com/Brsanch/ququart-singleton-spectrum
+url: https://github.com/Brsanch/ququart-singleton-spectrum/releases/tag/v2.0.0
+preferred-citation:
+  type: unpublished
+  title: Binary-additive MDS codes on sixteen symbols and the ququart Singleton spectrum
+  year: 2026
+  doi: 10.5281/zenodo.25264295
+  version: 2.0.0
+  authors:
   - family-names: Sanchez
     given-names: Bryan
-    orcid: "https://orcid.org/0009-0000-6080-5407"
-license:
-  - MIT
-  - CC-BY-4.0
-keywords:
-  - additive MDS codes
-  - partial spreads
-  - ququart stabilizers
-  - quantum MDS codes
-  - generalized Reed-Solomon codes
-abstract: >-
-  Exact finite verification of the length-17 ceiling and sharp projective
-  generalized Reed-Solomon threshold of 13 up to site permutations and independent invertible binary
-  symbol maps for binary-additive MDS codes on
-  sixteen symbols with integral dimension and codimension at least four.
-  Includes all 36 parameter pairs at distance at least three in the
-  unassisted binary-additive ququart stabilizer Singleton spectrum.
+    orcid: https://orcid.org/0009-0000-6080-5407
+  license: CC-BY-4.0

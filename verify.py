@@ -180,7 +180,7 @@ def quantum_totals():
 
 
 def comparison():
-    """Check the orbit counts and the length-15 example of Section 1.2."""
+    """Check the orbit counts and the length-15 Schur example."""
     from check import K, M, power
 
     for q, r in ((2, 4), (4, 2)):
@@ -312,7 +312,7 @@ def verify(tmp, regenerate):
 if __name__ == "__main__":
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("--check", action="store_true",
-                      help="check archived evidence without running the generators")
+                      help="check archived evidence without the original spread and row generators")
     opts = args.parse_args()
     require(sys.version_info >= (3,10) and __debug__, "Use Python 3.10+ without -O")
     sys.dont_write_bytecode = True
@@ -321,5 +321,7 @@ if __name__ == "__main__":
     with TemporaryDirectory() as scratch:
         os.environ["TMPDIR"] = scratch
         verify(Path(scratch).resolve(), not opts.check)
+        run([sys.executable, "-B", ROOT/"boundary/compute.py"],ROOT)
+    integrity()
     print("Verified", "archived records" if opts.check else "regeneration and records",
           f"in {monotonic()-start:.1f} seconds")

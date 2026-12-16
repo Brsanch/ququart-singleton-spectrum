@@ -1,0 +1,7 @@
+frame 9357 edges 10098 cliques 192 nonlinearizable 0 scalar nonGRS 66 GRS 126
+frame 9358 edges 9688 cliques 204 nonlinearizable 0 scalar nonGRS 78 GRS 126
+frame 9359 edges 9946 cliques 262 nonlinearizable 0 scalar nonGRS 80 GRS 126
+frame 9360 edges 9974 cliques 216 nonlinearizable 0 scalar nonGRS 90 GRS 126
+frame 9361 edges 11016 cliques 660 nonlinearizable 0 scalar nonGRS 88 GRS 126
+frame 9362 edges 9668 cliques 218 nonlinearizable 0 scalar nonGRS 92 GRS 126
+nonempty 435 pairs 257488895 edges 60479 triangles 3444 cliques 1752 nonlinearizable 0 scalar nonGRS 494 GRS 756

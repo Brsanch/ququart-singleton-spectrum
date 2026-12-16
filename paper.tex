@@ -10,7 +10,7 @@
 \definecolor{ink}{HTML}{164B67}
 \usepackage[colorlinks=true,allcolors=ink]{hyperref}
 \hypersetup{pdftitle={Binary-additive MDS codes on sixteen symbols and the ququart Singleton spectrum},
-pdfauthor={Bryan Sanchez},pdfsubject={Sharp GRS rigidity from length 13 and the ququart Singleton spectrum},
+pdfauthor={Bryan Sanchez},pdfsubject={Field linearity from length 12, GRS rigidity from 13 and the ququart Singleton spectrum},
 pdfkeywords={additive MDS codes, partial spreads, generalized Reed-Solomon codes, quantum MDS, stabilizer codes}}
 \newtheorem{theorem}{Theorem}
 \renewcommand{\thetheorem}{\Alph{theorem}}
@@ -24,25 +24,40 @@ pdfkeywords={additive MDS codes, partial spreads, generalized Reed-Solomon codes
 \raggedbottom
 \title{Binary-additive MDS codes on sixteen symbols\\and the ququart Singleton spectrum}
 \author{Bryan Sanchez}
-\date{Preprint \quad $\cdot$ \quad December 14, 2026}
+\date{Revised preprint \quad $\cdot$ \quad December 15, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let a binary-linear code on sixteen symbols have integral dimension and codimension at least four in symbols. If it is maximum distance separable, its length is at most 17. From length 13 onwards it is equivalent to a projective generalized Reed--Solomon code under permutations and independent invertible binary symbol maps. A field-linear example of length 12 shows that the threshold is sharp. Our computer-assisted proof uses exact binary arithmetic to verify covers of partial spreads and reconstruct all lifts of a third row. The projective line exhausts two compatibility counts. In the remaining case 56 of 476 four-cliques fail a minor involving three added rows. In each surviving array the blocks lie in one field and the entrywise reciprocal matrix has rank two. We apply the result to unassisted binary-additive ququart stabilizers, allowing arbitrary nonsingular alternating forms on the coordinates. A fourth-row extension test and a rank test on alternating systems complete the existence table. Exactly 36 parameter pairs attain Singleton equality at distance at least three. Under the minimum nonzero stabilizer weight convention the self-dual lengths at this cutoff are 4, 6 and 10. We also determine the symplectic equivalence classes for generalized Reed--Solomon checks of dimension at least five.
+Binary-additive maximum distance separable codes on sixteen symbols have two different rigidity thresholds. Assume integral symbol dimension and codimension at least four, and allow permutations and independent invertible binary maps on the symbols. We show that every such code of length at least twelve admits a linear realization over the field of order sixteen. The earlier eleven-site lifting example shows sharpness. At length twelve the binary classification gives exactly the scalar orbits tabulated by K\'eri. There are twenty-one classes across five dimensions. Six lie outside the projective generalized Reed--Solomon family. We match the exceptional binary classes to K\'eri's listed arcs and determine their full binary automorphism groups, including the kernel on sites. These six classes are precisely those admitting no binary-additive extension at fixed dimension. The proof uses exact finite computation on partial spreads, compatible lifts and block minors. In the balanced case all 1,250 surviving presentations admit a scalar model. Every rejected clique has an explicit singular minor. We retain the earlier sharp projective threshold of thirteen, the length bound seventeen and the Singleton spectrum for unassisted binary-additive ququart stabilizer codes. Exactly thirty-six parameter pairs attain equality at distance at least three.
 \end{abstract}
 \noindent\emph{Keywords.} Additive MDS codes, partial spreads, generalized Reed--Solomon codes, quantum MDS codes, stabilizers.
 
 \section{Two Singleton problems}
 A code on sixteen symbols may admit addition without admitting scalar multiplication over the field of order sixteen. The distinction matters twice for ququart stabilizers. Each Pauli label has four binary coordinates, and a binary change of basis at one site can change its commutation form. We first recover scalar structure from the length of a classical array. We then determine when local forms can be chosen to make the array isotropic.
 
-
 Let $V=\mathbb F_2^4$ and $K=\mathbb F_{16}$. A classical code here is a binary subspace of $V^n$ of dimension $4t$. Write $g=n-t$. It is MDS if restriction to any $t$ coordinates is bijective. This is equivalent to distance $g+1$ for $t>0$, by injectivity and the Singleton bound. Classical equivalence allows permutations and a separate element of $\mathrm{GL}(V)$ at each coordinate. Fixing a binary identification $K\simeq V$ imposes no scalar-linearity hypothesis.
 
 Write $H_j$ for the space $K[X,Y]_j$ of homogeneous forms of degree $j$ in two variables. Evaluate at chosen nonzero representatives of distinct points of $\mathbb P^1(K)$ and apply nonzero column multipliers. The resulting generalized Reed--Solomon code for $H_{t-1}$ is called projective GRS for any choice of $n\le17$ distinct points, including punctured and shortened codes. We use representatives $(x,1)$ and $(1,0)$ unless indicated. A change of representatives only changes multipliers.
 
-\begin{theorem}[Length and rigidity]
-Let $C$ be a binary-additive MDS code on sixteen symbols with integral dimension $t$ and codimension $g$, both at least four. Then $n\le17$, with equality attainable at every such split of 17. If $n\ge13$, then $C$ is equivalent to a projective GRS code over $K$. The threshold is sharp even among $K$-linear examples.
+\begin{theorem}[Two sharp thresholds]\label{thm:main}
+Let $C$ be a binary-additive MDS code on sixteen symbols with integral dimension $t$ and codimension $g$, both at least four. Then $n\le17$, with equality attainable at every such split of 17. Under the preceding equivalence the following thresholds are sharp.
+\begin{enumerate}
+\item At $n\ge13$ the code is projective GRS over $K$.
+\item At $n\ge12$ the code admits a $K$-linear realization.
+\end{enumerate}
+At $n=12$ the classification is
+\[
+\begin{array}{c|rrrrr|r}
+ t&4&5&6&7&8&\text{Total}\\\hline
+ \text{Projective GRS}&3&3&3&3&3&15\\
+ \text{Other scalar}&1&1&2&1&1&6\\
+ \text{No scalar model}&0&0&0&0&0&0
+\end{array}
+\]
+At this length a binary-additive extension by one site preserving the dimension and the MDS property exists exactly for the GRS classes.
 \end{theorem}
+
+The counts separate dual dimensions. For instance, the two exceptions in dimension six already have different permutation group orders, six and twelve. Section~\ref{sec:orbits} determines the groups including the kernel on sites. We call a code \emph{scalar} if some equivalent presentation is $K$-linear. The word \emph{exceptional} at length twelve refers to failure of projective GRS equivalence.
 
 For MDS codes with $t,g\ge2$ the only longer possibility is length 18 with $\min(t,g)=3$, realized by a hyperoval and its dual. There is no assertion for fractional symbol dimension, unrestricted nonlinear codes or equivalence by field monomials alone.
 
@@ -63,86 +78,32 @@ T(g)&1&2&3&2&5&3&4&4&4&3&6&4&4&3&3&1
 \end{array}
 \]
 \end{theorem}
-Thus exactly $\sum_{g=1}^{15}(T(g)-1)=36$ parameter pairs $(n,k)$ have distance at least three. Exactly three of these have $k=0$, at lengths $4,6,10$. The additional self-dual endpoint of length two has distance two. These counts refer to parameters. Several isometry classes could occur at the same parameters. Explicit witnesses and shortening suffice for existence throughout this region.
+Thus exactly $\sum_{g=1}^{15}(T(g)-1)=36$ parameter pairs $(n,k)$ have distance at least three. Exactly three of these have $k=0$, at lengths $4,6,10$. The additional self-dual endpoint of length two has distance two. Each parameter pair contributes once, regardless of the number of isometry classes. Explicit witnesses and shortening suffice for existence throughout this region.
 
 \begin{theorem}[GRS checks]
 Suppose $t\ge5$ and the stabilizer, as a classical binary array, is equivalent to a projective GRS code of dimension $t$. For Singleton equality the only possibilities are $(n,t)=(16,5),(17,6)$. Each occurs in one equivalence class of stabilizer label spaces under permutations and independent binary symplectic maps. If $t=4$, the analogous GRS case at length 14 is impossible by the explicit polynomial identity in Section~6. These conclusions allow completely arbitrary nonsingular alternating forms on the evaluation symbols.
 \end{theorem}
 
-Theorems A and B use exact finite calculations. Sections 2--4 explain the three finite cases for Theorem A and the sharpness example. Section 5 gives the additional exclusions for Theorem B. Section 6 proves Theorem C independently of these graphs. Section 7 assembles the spectrum. Appendix A describes the finite verification and its dependencies.
+The first version \cite{V1} proved the length bound and part 1 of Theorem~A, including the sharpness example at twelve, and Theorems B and C. The present revision settles the field question one length lower. The two rigidity questions use different parts of the graph of allowable rows. At codimension eight the triangles already force the GRS result in dimension five. For the classification in dimension four one needs all edges, including seventy lying in no triangle. At codimension seven one must revisit the triangles before the alternating test. At codimension six the balanced classical case requires an additional graph on all third rows, including those that have no admissible commutation forms.
+
+Sections 2--4 give the proof of Theorem~A. Section~5 treats stabilizer projections and obstructions. Section~6 proves Theorem C independently of the graphs. Section~7 assembles the spectrum. The proof of Theorem~B uses the two classical saturation counts and the alternating tests. It requires neither the six-row classification at thirteen nor the new classification at twelve. Appendix~\ref{app} gives verification details. Appendix~\ref{sec:comparison} revisits the ground-field length argument and Schur-square example of \cite{V1}.
 
 \subsection{Relation to earlier work}
 Alderson's bound $n\le t+13$ for $t\ge4$ applies even without additivity, since $36\nmid16$ \cite[Corollary 4.1]{AL}. It already gives the sharp ceiling at $t=4$ but permits, for instance, $t=g=9$. Ball, Gamboa and Lavrauw \cite[Theorems 15 and 16 in the preprint]{BGL} obtained the longest-code result and the MDS conjecture for alphabet sixteen assuming linearity over $\F_4$. We retain only binary linearity. This changes the quotient geometry from lines over $\F_4$ to four-dimensional binary spaces. The classification of pseudo-ovals in $\mathrm{PG}(11,2)$ \cite[Theorem 2.10]{MON} concerns 17 sites in three symbol dimensions. Shortening to that dimension here would also reduce the length.
 
-For scalar codes the corresponding arcs are already covered by K\'eri's classification \cite{KE,KET}. For each of $r=3,4,5$ the tables in $\mathrm{PG}(r,16)$ give three projective classes at length 13, none complete, a single class at each length 14 through 17, and complete arcs at length 12. Thus each scalar 13-arc extends to a 14-arc, which must be projectively equivalent to an evaluation example. Our finite proof starts with binary four-spaces and derives the scalar and evaluation structures together. It uses no scalar classification as input.
+For scalar codes K\'eri's tables \cite{KE,KET} already give the semilinear counts at twelve, including the split into complete and incomplete arcs. For $r=3,4,5$ in $\mathrm{PG}(r,16)$ they also give three projective classes at length 13 (two semilinear classes), none complete, and a single class at each length 14 through 17. Each scalar 13-arc therefore extends to the unique 14-arc, an evaluation example. The point of Theorem~A is to start with arbitrary binary four-spaces. No scalar arc classification is an input. The comparison with the actual lists is made after the binary enumeration.
 
-Adriaensen and Ball \cite[Theorems 1.2 and 5.7]{AB} recover field linearity from suitably placed linear projections. For base two and extension degree four, the full-field conclusion of their Theorem 1.2 for $t>3$ assumes $n>t+4$ and disjoint centers of total size at most $t-2$. Our argument supplies small projections directly, then uses the Cauchy characterization of generalized Reed--Solomon codes \cite{RS} to recover both the field and the evaluation structure. We prove the criterion we use. The pseudo-arc construction of Pavese and Santonastaso \cite{PS} gives only three degree-four orbits on the line over $\F_{16}$ under binary Frobenius. Its extension requiring characteristic at least four does not apply.
+Adriaensen and Ball \cite[Theorems 1.2 and 5.7]{AB} recover field linearity from suitably placed linear projections. For base two and extension degree four, the full-field conclusion of their Theorem 1.2 for $t>3$ assumes $n>t+4$ and disjoint centers of total size at most $t-2$. Our argument supplies small projections directly, then uses the Cauchy characterization of generalized Reed--Solomon codes \cite{RS} to recover both the field and the evaluation structure. We prove the criterion we use. For an endomorphism criterion over quadratic extensions see Abdukhalikov and Ho \cite[Theorem~3.3]{AH}. Pavese and Santonastaso \cite{PS} use higher-degree places and rational jets. In the specialization over $\F_4$ their formula supplies the eleven-site obstruction studied in \cite{Lifts}. We give a direct check below and explain the extent to which the lifting results already imply the outer cases at twelve. The balanced case needs a different calculation.
 
 For quantum codes we use the geometry developed by Ball, Moreno and Simoens \cite{BMS}, including a local recheck of their exclusion of $[[7,1,4]]_4$. Rains \cite[Theorem~2]{R} showed that codes attaining the quantum Singleton bound for $k>0$ are pure. Huber and Grassl \cite{HG} discuss purity, propagation and general length and shadow bounds. We derive the needed rank facts directly. Grassl and R\"otteler \cite{GR} describe many of the positive parameters. In the more restrictive $\F_{16}$- and $\F_4$-linear settings, Sanchez \cite[Theorems 1--3]{SQpaper} reports four attainable triples for $9\le n\le17$ and $d\ge5$. The exclusions there include $(12,4,5)$ and $(13,5,5)$. Both are attainable in the binary model. The distance-four case $(13,7,4)$ lies outside that classification. CertBounds \cite{CB} records all three positive parameters and a projection argument allowing degeneracy.
 
-A later CertBounds note \cite{CBs} gives the exclusions called Q6 and Q7 below, the counts for $g=8,9$ and the common-field argument for $t\ge4$, $g\ge9$. Here we derive the two compatibility bounds from the enumerations and prove saturation by subline counts. For the remaining six-row case we test four-cliques in the $g=7$ graph before imposing any alternating equations. This step gives rigidity down to length 13. The length-12 example proves sharpness. We also assemble the complete quantum parameter table.
+A later CertBounds note \cite{CBs} gives the exclusions called Q6 and Q7 below, the counts for $g=8,9$ and the common-field argument for $t\ge4$, $g\ge9$. Version 1 \cite{V1} also uses four-cliques at $g=7$ and gives the complete parameter table. These exclusions and the spectrum are retained here. The enumeration at length twelve uses the same covers, with extra compatibility and orbit tests described in Sections~\ref{sec:arcs}--\ref{sec:orbits}.
 
 McGuire \cite[Proposition 3.4, Remark 4.2 and Theorem 5.2]{MC} gives the Frobenius construction, the separation of alternating components and a geometric characterization. His Table 2 includes the six starred triples
 \[
  (15,9,4),\ (15,7,5),\ (16,8,5),\ (16,6,6),\ (17,11,4),\ (17,5,7).
 \]
-In particular, the last code shortens successively to the distance-six and distance-five entries at fixed $g=11$. Credit for the parent parameters also extends to lower bounds obtained by fixing logical ququarts or adjoining a fixed ququart. For example the former gives $(n,k)=(15,6),(16,5),(16,7),(17,3),(17,4)$ and the latter gives $(17,6),(18,5)$, at least at the corresponding parent distances. These consequences need not attain Singleton equality. We use the same twist method for short witnesses. Our question is whether \emph{any} binary-additive stabilizer works at each parameter. Answering it requires exclusions beyond a prescribed evaluation family.
-
-\subsection{Ground-field evaluations and Schur squares}\label{sec:comparison}
-
-Ma, Liu and Ding \cite{MLD} use Schur squares to distinguish additive codes from additive Reed--Solomon codes under monomial equivalence. Two distinctions matter for Theorem~A. The choice of coefficient field restricts the lengths of the evaluations below, and the choice of equivalence group determines whether square dimension is an invariant. We use no dual formula from their Theorem~3.6, corrected in \cite{MLDc}.
-
-\paragraph{Twisted evaluations and the orbit bound.}
-Write $K=\F_{q^r}$ with $q^r=16$ and $r>1$. The single twist of size two with hook $m-1$ in \cite[Section~3]{MLD} is described by Bhagat, Yadav and Sarma \cite[pp.~6--7 and Remark~3.5]{BYS}. With $m$ message coefficients and a fixed twist coefficient $\eta$, its polynomials are
-\[
- f(X)=\sum_{j=0}^{m-1}a_jX^j+\eta a_{m-1}X^{m+1},
- \qquad a_j,\eta\in\F_q .
-\]
-In the injective case $m=rt$ for symbol dimension $t$. The associated additive RS comparison uses ground-field coefficients as well, whereas the projective GRS codes of Theorem~A use coefficients in $K$.
-
-More generally, suppose an MDS code of integral symbol dimension $t\ge2$ has the form
-\[
- \{(v_i f(\alpha_i))_{i=1}^n:f\in U\},\qquad
- U\subseteq\F_q[X],\quad \alpha_i\in K,\quad v_i\in K^\times .
-\]
-Projection onto any one or two sites is surjective, by extending them to a $t$-set. Remove the multipliers. A point $\alpha_i$ of degree less than $r$ confines the corresponding symbol to the proper subfield $\F_q(\alpha_i)$. Two points in one Frobenius orbit satisfy $\alpha_j=\alpha_i^{q^s}$ for some $s$, hence $f(\alpha_j)=f(\alpha_i)^{q^s}$. Such a pair takes at most 16 values instead of 256. Thus each point has full degree and each orbit contributes at most one point. For either ground field the full-degree points are exactly $K\setminus\F_4$. Consequently
-\[
- n\le\frac{12}{r}=
- \begin{cases}
- 3 & (q=2),\\
- 6 & (q=4).
- \end{cases}
-\]
-Since $t,g\ge4$ imply $n\ge8$, these evaluations lie outside the range of Theorem~A.
-
-\paragraph{The polynomial family $\mathcal C(T,I)$.}
-The same bound applies to the construction at the start of \cite[Section~4]{MLD}, with $r\ge2$ as in \cite[Section~2]{MLD}. For $I\subseteq\{0,\ldots,nr-1\}$ with $1\le k=|I|<nr/2$, Ma, Liu and Ding evaluate each polynomial in
-\[
- V_I=\operatorname{span}_{\F_q}\{X^j:j\in I\}
-\]
-at all points of $T=\{\alpha_1,\ldots,\alpha_n\}$. If the resulting code $\mathcal C(T,I)\subseteq K^n$ is MDS of integral symbol dimension $t\ge2$, then its $\F_q$-dimension is $rt\le k$, even if evaluation has a kernel.
-
-No further property of $T$ is needed. Indeed, each monomial belongs to $V_I$, so $\alpha_i^j\in K$ for every $j\in I$. Let $h$ be the greatest common divisor of the positive exponents, which exist since $k\ge rt$. For $\alpha_i\ne0$, B\'ezout's identity expresses $\alpha_i^h$ as a product of integer powers of nonzero elements of $K$. For $\alpha_i=0$ we have $\alpha_i^h=0$. Thus replacing the points by $\alpha_i^h$ and the exponents by $j/h$ gives the same code with points in $K$. The orbit count applies regardless of the degree set, giving $n\le3$ for $q=2$ and $n\le6$ for $q=4$.
-
-\paragraph{A change of square dimension at length 15.}
-For $C\subseteq K^n$, write $C^{\star 2}$ for the binary span of the coordinatewise products $u\star v$ with $u,v\in C$. A monomial map permutes the products and scales each coordinate by the square of its multiplier. It therefore preserves $\dim_2 C^{\star 2}$. We exhibit two codes equivalent under Theorem~A for which these dimensions are 28 and 30.
-
-Let $C$ consist of evaluations on $K^\times$ of polynomials in $K[X]$ of degree at most three. Interpolation gives an MDS code with $(t,g)=(4,11)$. Its square consists of the evaluations of all polynomials of degree at most six, since every monomial through degree six factors into two of degree at most three and either factor may be scaled arbitrarily. Thus $\dim_2 C^{\star 2}=7\cdot4=28$. By the root bound, puncturing one site preserves this dimension.
-
-The relative trace $T(x)=x+x^4$ is $\F_4$-linear with kernel $\F_4$, hence maps onto $\F_4$. Take $c\in\F_4\setminus\F_2$. Since $T$ vanishes on $\F_4$, the map $L(x)=x+cT(x)$ is an $\F_4$-linear involution fixing 1. Apply it at just one site $i$ and denote the resulting map on words by $\Phi$. Expanding and using $c^2+c=1$ gives
-\[
- L(x)L(y)+L(xy)=(c+c^2)T(x)T(y)=T(x)T(y).
-\]
-It follows that
-\[
- (\Phi C)^{\star 2}=\Phi(C^{\star 2})\oplus\F_4 e_i,
-\]
-where $e_i$ is the $i$th unit vector. Indeed, the identity gives containment in the sum. For the reverse inclusion, write $\bar x$ for the constant word with entry $x$. The difference
-\[
- \Phi(\bar x)\star\Phi(\bar y)-\Phi(\overline{xy})\star\Phi(\bar 1)
- =T(x)T(y)e_i
-\]
-ranges over $\F_4 e_i$ by surjectivity of $T$. Subtracting such corrections from the transformed products recovers the generators of $\Phi(C^{\star 2})$. The sum is direct by the puncturing observation. The new binary dimension is therefore $28+2=30$. Both codes are $\F_4$-linear, so their squares also have different dimensions over $\F_4$, namely 14 and 15. Thus square dimension can distinguish two codes in the same equivalence class of Theorem~A. To rule out GRS equivalence at length 12, Section~4 instead uses a reciprocal minor after fixing the systematic sites and normalizing the binary blocks.
+In particular, the last code shortens successively to the distance-six and distance-five entries at fixed $g=11$. Credit for the parent parameters also extends to lower bounds obtained by fixing logical ququarts or adjoining a fixed ququart. For example the former gives $(n,k)=(15,6),(16,5),(16,7),(17,3),(17,4)$ and the latter gives $(17,6),(18,5)$, at least at the corresponding parent distances. These consequences need not attain Singleton equality. We use the same twist method for short witnesses. Our question is whether \emph{any} binary-additive stabilizer works at each parameter. In Theorem~C of \cite{V1}, reproduced here in Section~6, the transported local forms range over all nonsingular alternating binary forms. The full-line obstruction for $t=5$ overlaps \cite[Remark~4.2(a)]{MC}. We also treat deletions and determine uniqueness at the two surviving parameter sets.
 
 \section{From arrays to compatibility graphs}
 
@@ -212,7 +173,7 @@ At $g=9$ four distinct frames already supply $4\binom62=60$ edges. By C9 they ex
 
 Selecting a subset of the rows is shortening the full code on the unwanted systematic axes. In particular there are no missing choices of lower components or of a column basis to reconstruct. The normalized rows and systematic columns specify the whole matrix. We obtain GRS for all $t\ge4$ at $g=9$ and all $t\ge5$ at $g=8$, with $t\le m+2$ in either range. The triangle argument cannot be used for $t=4$.
 
-\section{Rigidity and its sharp threshold}
+\section{Two thresholds for classical rigidity}
 
 Here is a way to dispense with all larger spread counts. We include the scalar criterion to make precise why the conclusion is GRS even when every local equivalence is initially only binary.
 
@@ -282,7 +243,7 @@ The identity borders and $B_{22}\ne I$ therefore give rank two. A basis for the 
 
 \subsection{Propagation and sharpness}
 
-\begin{proof}[Proof of Theorem A]
+\begin{proof}[Proof of the length and GRS assertions of Theorem A]
 For $n\ge13$ use duality to put $t\le g$. Then $g\ge7$. Choose $(r,s)=(4,9)$ for $g\ge9$, $(5,8)$ for $g=8$, and $(6,7)$ for $g=7$. In each case $r\le t$. Every such subarray arises by shortening on the other systematic axes and puncturing the other graph sites. Section~3 supplies the first two cases and C7 the third. Apply the common field lemma. In particular, up to duality the splits at 13 are $(4,9),(5,8),(6,7)$ and those at 14 are $(4,10),(5,9),(6,8),(7,7)$. In the balanced case the six-row restrictions can omit any one axis. The common field argument works on their overlaps. Projective evaluation gives $n\le17$, also immediate for $n<13$. Evaluation on the whole line realizes every indicated split of 17.
 
 To see sharpness, write the elements of $K$ in the basis $1,\alpha,\alpha^2,\alpha^3$ with $\alpha^4=\alpha+1$, using these coefficients as bits from low to high. In decimal labels take $[I_4\mid A]$ with
@@ -298,7 +259,93 @@ The counts of nonsingular minors at orders $1,2,3,4$ are respectively $32,168,22
 
 For $t=2$ the nonzero vectors of the $n$ site spaces are disjoint, so $15n\le255$. For $t=3$ shorten once to get $n\le18$. At length 18 take the columns $(1,x,x^2)$ for $x\in K$ together with $(0,0,1)$ and $(0,1,0)$. Any three are independent by Vandermonde, injectivity of squaring, and direct expansion at the special columns. Duality completes the assertion. \end{proof}
 
+\subsection{Why the field threshold is twelve}\label{sec:arcs}
 
+We complete Theorem~A by working at exactly twelve and then giving the obstruction at eleven. We use the earlier partial-spread frames and third rows of \cite{V1}. No test of the alternating equations is involved.
+
+\begin{lemma}[Length-twelve lifts]\label{lem:twelve}
+For $t+g=12$ with $4\le t\le g$, every binary MDS array has a scalar model. The counts in the following table are presentations in the covering frames, before taking equivalence.
+\end{lemma}
+\begin{proof}[Computational proof]
+Apply Section~2 with $t-2$ additional rows in increasing vertex order. Every admissible tuple is a clique. Test all remaining square minors involving at least three additional rows, stopping at the first failure. The three cases use respectively edges, triangles and four-cliques.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$(t,g)$&Frames&Candidates&Rejected&Survive&GRS&Other scalar\\
+\midrule
+$(4,8)$&1,777&175&0&175&105&70\\
+$(5,7)$&5,663&580&28&552&336&216\\
+$(6,6)$&9,372&1,752&502&1,250&756&494\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $(4,8)$ use \emph{every} edge, including all 70 outside triangles. For $(5,7)$ use the entire triangle list before any form test. For $(6,6)$ rebuild the graph from 80,931 third rows. Among 257,488,895 pairs, 60,479 pass. In each edge's common forward neighborhood enumerate all edges. The two smallest vertices thus count each four-clique exactly once. To test any pair of additional rows, there are $\binom62+2\binom63+\binom64=70$ new minors. In each, eliminate the selected fixed rows on the leading selected columns. Previous tests give invertible pivots and invertible first blocks $u,u'$ in the residual rows $(u,v),(u',v')$. Left multiplication shows the remaining test is invertibility of $u^{-1}v+(u')^{-1}v'$. A second test first screens every pair on the five differences of corresponding blocks after the first, using the same invertibility table. For each survivor it tests the original minors by binary elimination. The two edge lists agree. Finally it tests all $\binom{12}6-1=923$ nonempty square block minors of each surviving six-row array.
+
+A separate check recovers all 580 triangles and 1,752 four-cliques from the two graphs. It verifies the partition into survivors and rejections before taking orbits. Each rejected array has a recorded square block minor and a nonzero vector in its right kernel. In particular, four of the rejected five-row arrays pass every test of block order at most three. Appendix~\ref{app} describes the checks.
+
+A normalized scalar $A$ gives GRS precisely when its entrywise reciprocal has rank two by Lemma~4.1. To find the field, test every binary matrix $U$ with $U^4=U+I$. The irreducible polynomial gives the sixteen-element algebra spanned by $I,U,U^2,U^3$. Conversely every possible field contains such $U$. The second row has at least six distinct nonzero entries, so if there is a field, some entry generates it. Each entry outside its subfield of order four determines the entire field by taking its binary algebra. The 1,344 roots give 336 fields, since each field contains four roots and each root generates its field. Index the fields by the $336\cdot12=4,032$ elements outside their respective quadratic subfields. The first such entry in row two selects a field. Testing every block for membership accepts all 1,977 survivors. Conversely membership in such an algebra suffices, since the four-dimensional binary symbol space is a one-dimensional module over this field. This proves the lemma. As a second check in the balanced case, the blocks themselves generate a commutative field of order sixteen in every surviving array.
+\end{proof}
+
+For $t>g$ apply the lemma to the dual and use trace duality. Together with the longer lengths proved above this gives the bound for field linearity.
+
+\paragraph{The obstruction at eleven.} The polynomial arc $A_4$ of \cite[Section~2.1 and Lemma~2.2]{Lifts} already gives the lower example. Here is a short verification. Specialize the formula of Pavese--Santonastaso \cite[Def.~4.10, (23)]{PS} to $(q,h,k)=(4,2,4)$. Their standing bound $q\ge hk+1$ fails here. We prove both properties directly. Over $F=\F_4$ take all polynomials $f$ of degree below eight. Record the two leading slots $(f_6,f_7)$ at infinity and the linear remainders modulo the six monic irreducible quadratics and the four $(x+r)^2$, $r\in F$. These are evaluations at one root per conjugate pair and value--derivative pairs up to basis. Four finite zeros force divisibility by a degree-eight product. A zero at infinity lowers the degree to at most five, so three further zeros suffice.
+
+Write $F=\{0,1,\omega,\omega^2\}$. Shorten at $\omega,\omega^2$ by factoring out $(x+\omega)^2(x+\omega^2)^2=x^4+x^2+1$. Divide out this unit locally at the remaining finite sites, using basis $(1,x)$. The cubic's top two slots pass unchanged to infinity. Write the cubic as $u+x^2v$ with $u,v$ linear or constant. The sites $0,\infty,1$ read $u,v,u+v$. At $x^2+x+b$, $b=\omega,\omega^2$, the output is $u+vM_b$ in row coordinates, where $M_b=\bigl(\begin{smallmatrix}b&1\\ b&b+1\end{smallmatrix}\bigr)$. The products in the two orders have top left entries $\omega$ and $\omega^2$. These normalized blocks cannot be conjugated into a field, even over $\F_2$. A scalar model would survive shortening, a contradiction. A separate check uses the nine-site frame 5504, edge $(0,1)$, already located in \cite[Section~6]{Lifts}. The normalized binary blocks 4699 and 9150 multiply to 60375 and 24310 in opposite orders. All 329 nonempty square block minors pass.
+
+\subsection{Orbits and automorphisms at twelve}\label{sec:orbits}
+Identify $K$ by $\alpha^4=\alpha+1$, with constant coefficient in the low bit. A scalar tail represents the twelve projective columns of $[I\mid A]$ spanning an arc in $\mathrm{PG}(t-1,16)$. Given a binary equivalence, first permute the target to align the sites and normalize both arrays over $K$ on corresponding axes. Row two has at least four distinct nonzero entries even at $(t,g)=(8,4)$. Since $|\F_4^\times|=3$, one entry generates $K$ over $\F_2$. Simultaneous conjugation of the normalized blocks must therefore normalize the multiplication field. A normalizing map is $x\mapsto c x^\sigma$, by evaluating the conjugation relation at 1. Undoing normalization allows individual scalar multipliers but only one Frobenius $\sigma$. Consequently the classes coincide with projective semilinear arc orbits. An automorphism fixing all sites individually centralizes the normalized array. The generating entry forces the centralizer to consist of the common nonzero scalars, since an endomorphism commuting with field multiplication is determined by its value at 1. Thus the kernel on the sites has order 15. Transpose duality transports automorphisms by inverse transpose.
+
+\paragraph{Orbit algorithm.} Fix a target with its ordered axes, diagonal point $p$ and next point $q$. In the source try every unordered set of $t$ axes, distinct remaining $p,q$, first axis and Frobenius. Row-reduce the axes, scale to make $p$ all ones and each remaining column's first component one. The coordinates of $q$ are distinct by the two-row tests. Sorting the axes after the first by these coordinates and then sorting the remaining normalized columns forces all remaining matches. Apply the same sorting to the target. A successful comparison specifies a unique map modulo a common scalar. In addition to normalized comparison, the program checks the map on all original columns for every representative automorphism and for one transporter to each other presentation. Taking each unassigned presentation as a new source gives 4, 4 and 5 classes in dimensions 4, 5 and 6. They include three GRS orbits in each. No comparison of the sizes of stabilizers alone is used to distinguish orbits. The program compares the actual normalized columns. The column checks also verify a map from each exceptional representative to its entry in K\'eri's A-list \cite{KET}. With the all-one borders restored, $E_4,E_5,E_6,E'_6$ correspond to entries $1,1,1,2$ in the lists of shapes $4\times8,5\times7,6\times6,6\times6$ respectively. The scalar totals agree. In particular, the two length-thirteen semilinear classes in each of these dimensions should be distinguished from the three classes under projectivities alone.
+
+\paragraph{Exceptional representatives.} Each string gives one hexadecimal row of $A$. Write $P$ for the permutation image of the binary automorphism group. The order column gives the full binary group order. Rows for dimensions seven and eight are obtained by transposing the five- and four-row tails.
+\begin{center}\small
+\begin{tabular}{llcrl}
+\toprule
+Class&Tail rows&$P$&Order&Site orbits\\
+\midrule
+$E_4$&\texttt{11111111 1c2e7b59 12bfc6d8 1ef65c24}&$C_4$&60&4,4,4\\
+$E_5$&\texttt{1111111 1c27534 12f5789 1ed4b67 1b72f9d}&$C_2^2$&60&4,4,4\\
+$E_6$&\texttt{111111 1c2e75 127acb 1bd36f 134896 1f6d3a}&$C_6$&90&6,6\\
+$E'_6$&\texttt{111111 1c2e75 1278ba 156acb 19d6ec 1834f2}&$\mathrm{Dic}_3$&180&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program computes the multiplication of the induced permutations and their orders. In the order shown the distributions of element orders (order raised to multiplicity) are
+\[
+ (1^1,2^1,4^2),\quad (1^1,2^3),\quad
+ (1^1,2^1,3^2,6^2),\quad (1^1,2^1,3^2,4^6,6^2).
+\]
+All four displayed actions are free on sites after dividing out scalars, as follows from orbit sizes. The Frobenius image orders are $1,2,1,2$. For $E_4$ a lift of a generator can be rescaled to order four since fourth powers permute $K^\times$. This gives $C_{60}$. For $E_5$ the nontrivial ordinary projectivity has a unique involutory lift since squaring is bijective. A lift of a semilinear involution squares to a scalar fixed by fourth powers, and rescaling in $\F_4^\times$ makes it involutory. It centralizes the first lift by uniqueness. The group is $C_{15}\rtimes C_2^2$. The ordinary projective involution acts trivially on the scalars and the other two involutions of the quotient act by fourth powers.
+
+Write $(e,\pi,s)$ for $y_{\pi(j)}=s_j x_j^{2^e}$, on sites $0$ through $\mathtt b$ in hex.\par
+The automorphism $(0,\mathtt{a9b834756021},\mathtt{d15a479e18ad})$ of $E_6$ has sixth power $\alpha I$, giving $C_{90}$. For $E'_6$ take
+\[
+ a=(0,\mathtt{741ba9852360},\mathtt{b4a65871a1b1}),\quad
+ b=(2,\mathtt{ab0831547296},\mathtt{71c444933e14}).
+\]
+Checking the generator rows gives automorphisms with $a^6=1$, $b^2=a^3$, $bab^{-1}=a^{-1}$. Their twelve normal forms $a^i b^j$ ($i<6$, $j<2$, both nonnegative) give distinct permutations. Thus the group is $C_{15}\rtimes\mathrm{Dic}_3$, with $a$ acting trivially and $b$ by fourth powers.
+
+\paragraph{Extension dichotomy.} A length-twelve code here extends at fixed dimension by one site exactly when it is GRS-equivalent. Necessity follows by puncturing the length-thirteen theorem. Sufficiency follows by filling the projective line to length seventeen. Thus precisely the exceptional arcs are complete, even allowing binary-additive extensions. This finishes Theorem~A. For scalar representatives, the stronger conclusion for arbitrary extensions follows from Alderson and G\'acs \cite[Theorems~1 and~4]{AG}. We use only the elementary implication above.
+
+\subsection{Comparison with the eleven-site lifting problem}
+The enumeration in Lemma~\ref{lem:twelve} stands on its own. The two outer cases also illustrate consequences of the lifting calculation \cite{Lifts}. We spell out the implications to distinguish them from the balanced search.
+
+In dimensions four and five two scalar single shortenings force a scalar parent. Put both deleted sites among the axes, keeping two other axes first, and use the normalized array. The two surviving subarrays cover the rows and their common second row fixes the field as in Lemma~4.2. The same argument with the two deleted columns last works for two scalar punctures. This is the elementary form of the linear projection principle relevant here \cite{AB}.
+
+For dimension five suppose a nonscalar parent exists. At least eleven of its single shortenings are nonscalar. Choose three such sites, and quotient by their sum. In this nine-site quotient the three possible pairs of those heights give three different nonscalar eleven-site lifts. Indeed each pair retains precisely the array obtained by shortening at the third site. The lifting theorem \cite[Theorem~2, Lemmas~2.1 and~2.2]{Lifts} identifies each nonscalar eleven-site parent with $A_4$. Its further single projections are nonscalar as well. Thus each of the three pairs consists of exceptional heights in the terminology of \cite{Lifts}. In the fixed base frame there is at most one unordered compatible pair of exceptional heights, even before taking orbits under the frame automorphisms \cite[Corollary~5.3]{Lifts}. This contradicts the three distinct pairs.
+
+In dimension four two punctures of a hypothetical nonscalar parent would likewise be nonscalar, hence copies of $A_4$. The common ten-site restriction has scalar ring precisely $\F_4$, where the scalar ring means the binary endomorphisms preserving each site space. To see this, shorten twice leaving three rational places and at least two quadratic places. This is possible because deleting a place left at least four rational and five quadratic places.
+
+Regard the messages as homogeneous forms of degree seven. An invertible linear substitution over $\F_4$ permutes the double rational divisors and the quadratic places. It identifies the two-dimensional local quotients by mapping the corresponding vanishing subspaces onto one another. We may therefore send the three retained rational places to $0,\infty,1$. The two places used for shortening are then finite. Write $f=Dg$ with $D=x^4+d_3x^3+\cdots$ the monic product of their factors, with multiplicities, and $\deg g\le3$. Divide out $D$ at every remaining finite place, where it is a unit. At infinity the leading slots are
+\[
+ (f_6,f_7)=(g_2+d_3g_3,g_3).
+\]
+The invertible change $(a,b)\mapsto(a+d_3b,b)$ recovers $(g_2,g_3)$ in characteristic two. Thus the cubic calculation of \cite[Lemma~2.2]{Lifts} applies even when a quadratic place was used for shortening.
+
+In detail, a quadratic place with roots $u,u^4$ gives multiplication by $x^2$ on its remainders, with eigenvalues $u^2,u^8$ and distinct eigenlines represented by the evaluation functionals. Its binary centralizer is a field of size sixteen since $u^2$ has binary degree four. Different places give different eigenline pairs, hence noncommuting operators and distinct centralizers. Their intersection is the common field of order four. The scalar ring before shortening injects into this one, since in a frame with those two deleted axes a site-preserving endomorphism is block diagonal with identical blocks by the diagonal site. It already contains the field of order four.
+
+Each eleven-site scalar ring contains a copy of $\F_4$ and is contained in this same ten-site ring of order four. Both inclusions must therefore be equalities. Their equality gives a single $\F_4$-action on the twelve-site parent. Table~5 and the nonlifting result immediately before Theorem~15 of \cite{BGL} then force every eleven-site shortening to be scalar. This contradicts the two-shortening argument. Duality handles dimensions seven and eight. A shortening of the balanced case has dimension five at eleven sites and the preceding argument gives no such reduction.
 
 \section{Stabilizers and finite exclusions}
 
@@ -452,7 +499,6 @@ The counts in order are $28,280,1129,1740,1892,1877,1879,1852,1863,0$. These ope
 
 \subsection{Positive witnesses}
 
-
 Use the encoding in Section~6.3. Let $E_t(S)$ have columns $(1,x,\ldots,x^{t-1})^{\mathsf T}$ at $x\in S$, and $\infty$ denote the last unit column. Write $N=(0,1,0)^{\mathsf T}$ for $t=3$. Use $H$ to indicate $B_{0,1}$ and $S(a)$ to indicate $B_{a,0}$ at each site. In the following table $D_j$ means the labels $0,\ldots,j-1$, $L=K\cup\{\infty\}$, and $\mu_5$ is the subgroup of order five. Numerical field coefficients and matrix entries in this subsection are field labels. In particular $2=\alpha$, including in $x^4+x+2$. Exponents are ordinary integers.
 At $g=14,15$ the displayed polynomial gives the coefficient on finite sites. Use $S(2)$ on each additional column.
 \begin{center}
@@ -557,11 +603,11 @@ Huber and Grassl \cite[Table 3]{HG} already exclude the two higher entries at $g
 a contradiction in either case. Together the positive endpoints, shortening and the first obstructions give precisely the 36 pairs with $d\ge3$ counted in Section~1.
 
 \section{Scope of the results}
-Theorem A concerns integral symbol dimensions and arbitrary independent binary changes of alphabet. A general nonlinear code need not have any of the column spaces used in the proof. The counterexample at length 12 concerns the uniform GRS threshold. It leaves open here the range of parameters admitting codes inequivalent to any field-linear code. In the quantum problem, a binary basis change need not preserve commutation. The uniqueness assertion in Theorem C is for stabilizer label spaces with GRS checks in its stated range. The spectrum counts parameters, without classifying all stabilizers at those parameters or excluding nonadditive quantum codes.
+Theorems A--C separate three questions. At twelve every classical array has a scalar model, yet six orbits fail the projective GRS test. At thirteen and above that distinction disappears. Commutation still requires transporting the alternating forms. The spectrum in Theorem B counts parameter pairs, and the uniqueness assertion in Theorem C is for the indicated GRS checks. These results do not classify unrestricted nonlinear codes, general quantum codes or all lower-distance stabilizers. The classical threshold concerns integral dimension and codimension at least four.
 
 \appendix
 \section{Verification of the finite lemmas}\label{app}
-The three classical cases and the Q6 and Q7 exclusions use the checks below. Section~5.3 gives the additional seven-site computation. We describe the checks on the archived data and how the data are produced. The graph searches cover disjoint ranges. The code in \texttt{classical/} constructs graphs at $8\le g\le13$ and the code in \texttt{quantum/} at $g=6,7$. Each range has a separate generator and checker. The two searches use independent numbering and opposite bit orders for matrices. The classical test C7 reuses the verified Q7 graph before any alternating constraints are imposed.
+The classical cases and the Q6 and Q7 exclusions use the checks below. Section~5.3 gives the additional seven-site computation. We describe the checks on the archived data and how the data are produced. The graph searches cover disjoint ranges. The code in \texttt{classical/} constructs graphs at $8\le g\le13$ and the code in \texttt{quantum/} at $g=6,7$. Each range has a separate generator and checker. The two searches use independent numbering and opposite bit orders for matrices. The classical test C7 reuses the verified Q7 graph before any alternating constraints are imposed.
 
 \subsection{Covering the quotients}
 Call an ordered presentation of a partial spread with the distinguished triple fixed a frame. Start with the unique triple. On every frame try all $2^{16}$ binary matrices $X$, retaining those for which $X+A$ is invertible for every old finite slope $A$, including $0$ and $I$. Equivalently start with the 5,824 invertible matrices for which $X+I$ is invertible. The vertical space forces any new member to be a graph. Conversely these differences ensure disjointness. Remove any member of an arbitrary larger partial spread. An isomorphism of the remaining spread to a stored frame carries the removed member to one of the extensions. Thus induction gives coverage if every extension has a verified map onto a frame of the next size. The checkers also require an incoming map at every target.
@@ -630,26 +676,99 @@ Enumerate every binary combination of a kernel basis. Test each graph form and e
 \subsection{Additional classical checks}
 For C7 the checker reads the nine-site frames, rows and edges verified in the Q7 calculation. It prepends the implicit identity to each slope list and each added row. It expands the chosen blocks into binary rows, reducing each row at its highest occupied bit against the preceding pivots. It records the first deficient restriction and rank, or checks the multiplication field and reciprocal identities of Section~4 and records the reciprocal rank. The resulting record identifies all four vertices for every candidate. Both verification modes reconstruct it. The sharpness calculation takes the columns of multiplication by $a$ to be the binary expansions of $a\alpha^j$ for $0\le j<4$. It uses the same binary ranks and also expands the indicated reciprocal determinant over all six permutations. A singular four-by-four control with every proper square minor invertible checks that the largest order is reached.
 
-\subsection{Reproduction and dependencies}
-The companion archive includes the source, records and digests. In its root run \texttt{python3 verify.py}. This compiles both implementations in separate temporary directories, regenerates and compares the records and runs the certificate checks. The option \texttt{-{}-check} omits generation. It still verifies all extension maps and reconstructs the lifts, compatibility graphs and alternating tests. The spectrum comparison imports field operations and endpoint data from \texttt{check.py}. It checks the threshold row and endpoint triples in the source. Neither mode enumerates arbitrary quantum codes. The reduction to these finite checks is mathematical.
+For Lemma~\ref{lem:twelve} the second traversal fixes the largest vertex and chooses its companions from its lower neighbors. It tests all pairs among the companions. Every clique occurs once by uniqueness of its largest vertex. The resulting keys agree with the entire triangle list at $g=7$ and the four-cliques recorded before filtering at $g=6$. The two traversals share the input graphs.
 
-For Section~\ref{sec:comparison} the verifier counts full-degree orbits for both ground fields. It tests the product identity on all pairs in $K$ for both choices of $c$, forms the products of the sixteen binary basis words of the evaluation code before and after the change, and computes the binary ranks with and without the changed coordinate.
+For each key, examine square block minors in increasing order of size and then lexicographically by row and column tuples. Attach a distinct coordinate vector to each binary column and reduce the columns over $\F_2$, applying the same operations to the attached vectors. The first dependency supplies a nonzero kernel vector. For a rejected array read the indicated blocks again, multiply by the vector entry by entry and check the rank separately by row elimination. At $(5,7)$ the first failures are 24 minors of binary rank 8 in order three and four of rank 12 in order four. At $(6,6)$ all 502 first failures have rank 8 in order three. Each survivor passes all $\binom{12}{t}-1$ nonempty square block tests, by summing $\binom{t}{j}\binom{12-t}{j}$ over $j>0$. The decisions and surviving arrays agree with the first calculation.
+
+\subsection{Reproduction and dependencies}
+The companion archive includes the source, records and digests. In its root run \texttt{python3 verify.py}. This compiles both implementations in separate temporary directories, regenerates and compares the records and runs the certificate checks. The option \verb|--check| omits regeneration of the original spread, row and seven-site records. Both modes run the full length-twelve calculations of Sections~\ref{sec:arcs}--\ref{sec:orbits}, including two pair tests in the balanced case and reconstruction of all 530 singular-minor witnesses. They check all orbit representatives, site actions, the explicit generators in dimension six and the maps to the four listed scalar representatives. Each mode verifies all extension maps and reconstructs the lifts, compatibility graphs and alternating tests. The spectrum comparison imports field operations and endpoint data from \texttt{check.py}. It checks the threshold row and endpoint triples in the source. Neither mode enumerates arbitrary quantum codes. The reduction to these finite checks is mathematical.
+
+For Appendix~\ref{sec:comparison} the verifier counts full-degree orbits for both ground fields. It tests the product identity on all pairs in $K$ for both choices of $c$, forms the products of the sixteen binary basis words of the evaluation code before and after the change, and computes the binary ranks with and without the changed coordinate.
 
 The arithmetic program also expands each endpoint on the binary basis $1,\alpha,\alpha^2,\alpha^3$, checks all pairings and ranks every required coordinate restriction over both fields. It computes the two orbit lower bounds, the shadow sums and the coefficients in (5). A second calculation of (5) substitutes $F=X(X+1)G$ with the sixteen binary coefficients of a cubic $G$ as variables. Since $h$ is quadratic over $\F_2$ by the Frobenius formula, its values on basis vectors and pairs determine every term. Multiplying all fourteen indicators with binary variables idempotent gives the zero polynomial. The two arithmetic checks share authorship. As a direct comparison the verifier also tests all $16^4$ cubics, both as homogeneous weights for $t=5$ and as factors of $X(X+1)$ in the normalized $t=4$ case. For $t=6$ it tests the constants. The verifier shortens the endpoint matrices by eliminating the first symbol, dropping the corresponding pivot row, site and form, and repeating. In total it checks 28,865 maximal binary block restrictions across the 36 witnesses with $d\ge3$.
 
 The trusted computing base includes the finite algorithms and implementations, record parsing, exact integer and bit operations, Python and its standard library, the C++17 compiler and runtime, the operating system and hardware. Timings have no mathematical role. Hashes detect changes relative to the supplied manifest. The earlier seven-site exclusion of \cite{BMS} is recomputed in Section~5.3. The checks are not proof-assistant formalizations.
 
+\section{Ground-field evaluations and Schur squares}\label{sec:comparison}
+
+Ma, Liu and Ding \cite{MLD} use Schur squares to distinguish additive codes from additive Reed--Solomon codes under monomial equivalence. Two distinctions matter for Theorem~A. The choice of coefficient field restricts the lengths of the evaluations below, and the choice of equivalence group determines whether square dimension is an invariant. We use no dual formula from their Theorem~3.6, corrected in \cite{MLDc}.
+
+\paragraph{Twisted evaluations and the orbit bound.}
+Write $K=\F_{q^r}$ with $q^r=16$ and $r>1$. The single twist of size two with hook $m-1$ in \cite[Section~3]{MLD} is described by Bhagat, Yadav and Sarma \cite[pp.~6--7 and Remark~3.5]{BYS}. With $m$ message coefficients and a fixed twist coefficient $\eta$, its polynomials are
+\[
+ f(X)=\sum_{j=0}^{m-1}a_jX^j+\eta a_{m-1}X^{m+1},
+ \qquad a_j,\eta\in\F_q .
+\]
+In the injective case $m=rt$ for symbol dimension $t$. The associated additive RS comparison uses ground-field coefficients as well, whereas the projective GRS codes of Theorem~A use coefficients in $K$.
+
+For untwisted additive Reed--Solomon evaluation the degree and orbit restrictions below also follow from Mart\'inez-Pe\~nas and Rodr\'iguez-Ballesteros \cite[Theorem~12(2)]{MRB}. Indeed their message dimension $rt$ gives $s=t$ in that theorem, forcing distinct minimal polynomials of degree $r$. For general polynomial sets we can see both restrictions directly.
+
+Suppose an MDS code of integral symbol dimension $t\ge2$ has the form
+\[
+ \{(v_i f(\alpha_i))_{i=1}^n:f\in U\},\qquad
+ U\subseteq\F_q[X],\quad \alpha_i\in K,\quad v_i\in K^\times .
+\]
+Projection onto any one or two sites is surjective, by extending them to a $t$-set. Remove the multipliers. A point $\alpha_i$ of degree less than $r$ confines the corresponding symbol to the proper subfield $\F_q(\alpha_i)$. Two points in one Frobenius orbit satisfy $\alpha_j=\alpha_i^{q^s}$ for some $s$, hence $f(\alpha_j)=f(\alpha_i)^{q^s}$. Such a pair takes at most 16 values instead of 256. Thus each point has full degree and each orbit contributes at most one point. For either ground field the full-degree points are exactly $K\setminus\F_4$. Consequently
+\[
+ n\le\frac{12}{r}=
+ \begin{cases}
+ 3 & (q=2),\\
+ 6 & (q=4).
+ \end{cases}
+\]
+Since $t,g\ge4$ imply $n\ge8$, these evaluations lie outside the range of Theorem~A.
+
+\paragraph{The polynomial family $\mathcal C(T,I)$.}
+The same bound applies to the construction at the start of \cite[Section~4]{MLD}, with $r\ge2$ as in \cite[Section~2]{MLD}. We only need the form of the evaluation map in that section. Allow any finite set $I$ of nonnegative exponents and put $k=|I|$. Evaluate each polynomial in
+\[
+ V_I=\operatorname{span}_{\F_q}\{X^j:j\in I\}
+\]
+at all points of $T=\{\alpha_1,\ldots,\alpha_n\}$. If the resulting code $\mathcal C(T,I)\subseteq K^n$ is MDS of integral symbol dimension $t\ge2$, then its $\F_q$-dimension is $rt\le k$, even if evaluation has a kernel.
+
+No further property of $T$ is needed. Indeed, each monomial belongs to $V_I$, so $\alpha_i^j\in K$ for every $j\in I$. Let $h$ be the greatest common divisor of the positive exponents, which exist since $k\ge rt$. For $\alpha_i\ne0$, B\'ezout's identity expresses $\alpha_i^h$ as a product of integer powers of nonzero elements of $K$. For $\alpha_i=0$ we have $\alpha_i^h=0$. Thus replacing the points by $\alpha_i^h$ and the exponents by $j/h$ gives the same code with points in $K$. The orbit count applies regardless of the degree set, giving $n\le3$ for $q=2$ and $n\le6$ for $q=4$.
+
+\paragraph{A change of square dimension at length 15.}
+For $C\subseteq K^n$, write $C^{\star 2}$ for the binary span of the coordinatewise products $u\star v$ with $u,v\in C$. A monomial map permutes the products and scales each coordinate by the square of its multiplier. It therefore preserves $\dim_2 C^{\star 2}$. We exhibit two codes equivalent under Theorem~A for which these dimensions are 28 and 30.
+
+Let $C$ consist of evaluations on $K^\times$ of polynomials in $K[X]$ of degree at most three. Interpolation gives an MDS code with $(t,g)=(4,11)$. Its square consists of the evaluations of all polynomials of degree at most six, since every monomial through degree six factors into two of degree at most three and either factor may be scaled arbitrarily. Thus $\dim_2 C^{\star 2}=7\cdot4=28$. By the root bound, puncturing one site preserves this dimension.
+
+The relative trace $T(x)=x+x^4$ is $\F_4$-linear with kernel $\F_4$, hence maps onto $\F_4$. Take $c\in\F_4\setminus\F_2$. Since $T$ vanishes on $\F_4$, the map $L(x)=x+cT(x)$ is an $\F_4$-linear involution fixing 1. Apply it at just one site $i$ and denote the resulting map on words by $\Phi$. Expanding and using $c^2+c=1$ gives
+\[
+ L(x)L(y)+L(xy)=(c+c^2)T(x)T(y)=T(x)T(y).
+\]
+It follows that
+\[
+ (\Phi C)^{\star 2}=\Phi(C^{\star 2})\oplus\F_4 e_i,
+\]
+where $e_i$ is the $i$th unit vector. Indeed, the identity gives containment in the sum. For the reverse inclusion, write $\bar x$ for the constant word with entry $x$. The difference
+\[
+ \Phi(\bar x)\star\Phi(\bar y)-\Phi(\overline{xy})\star\Phi(\bar 1)
+ =T(x)T(y)e_i
+\]
+ranges over $\F_4 e_i$ by surjectivity of $T$. Subtracting such corrections from the transformed products recovers the generators of $\Phi(C^{\star 2})$. The sum is direct by the puncturing observation. The new binary dimension is therefore $28+2=30$. Both codes are $\F_4$-linear, so their squares also have different dimensions over $\F_4$, namely 14 and 15. Thus square dimension can distinguish two codes in the same equivalence class of Theorem~A. To rule out GRS equivalence at length 12, Section~4 instead uses a reciprocal minor after fixing the systematic sites and normalizing the binary blocks.
+
 \section*{Data availability and acknowledgments}
+The \href{https://github.com/Brsanch/ququart-singleton-spectrum/releases/tag/v2.0.0}{GitHub release~v2.0.0} is archived at \doi{10.5281/zenodo.25264295}.
 The accompanying verification package contains the full data used in the classical and quantum calculations, the endpoint matrices and the distance-three-and-higher table. The matrices at lengths nine and ten are transcribed from CertBounds \cite{CB}, and the length-eleven matrix is from \cite{SQ}. The paper and data are available under CC BY 4.0, with the software under the MIT license as detailed in the archive.
 
-\noindent Release \texttt{v1.0.0} is available at
+The revision includes the length-twelve catalog and its verification programs. The prior tables \cite{KET} supply the four normalized scalar arrays used for comparison. The arrays are written with identity columns and all-one borders restored. All tables and scripts needed to reproduce the calculations accompany this version.
+
+\noindent The earlier release \texttt{v1.0.0} is available at
 \href{https://github.com/Brsanch/ququart-singleton-spectrum/releases/tag/v1.0.0}{Brsanch/ququart-singleton-spectrum}
 and archived at \doi{10.5281/zenodo.25223057}.
 
-\paragraph{Use of AI tools.} OpenAI Codex assisted with mathematical development, programming, verification, literature searches and drafting. Qwen assisted with preliminary prose. Google Gemini via Antigravity provided critical reading of earlier material. The author takes responsibility for the content.
+\paragraph{Use of AI tools.} OpenAI Codex assisted with mathematical development, programming, verification, literature searches and drafting. Qwen assisted with preliminary prose. Google Gemini assisted with critical reading. The author takes responsibility for the content.
 
 \begin{thebibliography}{99}
 \small\raggedright
+\bibitem{V1} B.~Sanchez, \emph{Binary-additive MDS codes on sixteen symbols and the ququart Singleton spectrum}, version 1.0.0, Zenodo (2026). \doi{10.5281/zenodo.25223057}.
+
+\bibitem{Lifts} B.~Sanchez, \emph{Four projections and the classification of additive MDS lifts on sixteen symbols}, version 1.0.1, Zenodo (2026). \doi{10.5281/zenodo.25243540}.
+
+\bibitem{AG} T.~L.~Alderson and A.~G\'acs, On the maximality of linear codes, \emph{Des. Codes Cryptogr.} \textbf{53} (2009), 59--68. \doi{10.1007/s10623-009-9293-z}.
+
+\bibitem{AH} K.~Abdukhalikov and D.~Ho, On the equivalence between additive and linear codes, \emph{IEEE Trans. Inform. Theory} \textbf{72} (2026), no.~11, 8427--8433. \doi{10.1109/TIT.2026.3726229}.
+
 \bibitem{AB} S.~Adriaensen and S.~Ball,
 On additive MDS codes with linear projections,
 \emph{Finite Fields Appl.} \textbf{91} (2023), 102255.
@@ -698,7 +817,7 @@ Types of superregular matrices and the number of $n$-arcs and complete $n$-arcs 
 
 \bibitem{KET} G.~K\'eri,
 \href{https://old.sztaki.hu/~keri/n-arcs/index.htm}{$n$-arcs and complete $n$-arcs in $\mathrm{PG}(r,q)$},
-tables for $q=16$, $r=3,4,5$, accessed December 14, 2026.
+tables for $q=16$, $r=3,4,5$, including the A-lists for complete arcs, accessed December 15, 2026.
 
 \bibitem{MLD} J.~Ma, J.~Liu and Y.~Ding,
 New families of additive non-Reed-Solomon MDS codes,
@@ -716,6 +835,10 @@ Nonbinary stabilizer codes over finite fields.
 \emph{IEEE Transactions on Information Theory} 52(11) (2006), 4892--4914.
 \doi{10.1109/TIT.2006.883612}.
 
+\bibitem{MRB} U.~Mart\'inez-Pe\~nas and R.~Rodr\'iguez-Ballesteros,
+\emph{On the structure of polynomial ideal codes and additive Reed--Solomon codes},
+preprint (2026). \arx{2610.21509v1}.
+
 \bibitem{MC} G.~McGuire,
 Quantum MDS codes with $d>q+1$,
 \arx{2612.17724}, version 1, December 10, 2026.
@@ -727,7 +850,7 @@ Classifying pseudo-ovals, translation generalized quadrangles, and elation Lague
 
 \bibitem{PS} F.~Pavese and P.~Santonastaso,
 On pseudo-arcs from normal rational curve and additive MDS codes,
-\emph{Math. Proc. Cambridge Philos. Soc.}, First View (2026), 1--30.
+\emph{Math. Proc. Cambridge Philos. Soc.}, First View (2026), 1--30. Preprint \arx{2602.23130v1}.
 \doi{10.1017/S0305004126102308}.
 
 \bibitem{R} E. M. Rains. Nonbinary quantum codes.

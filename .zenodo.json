@@ -2,7 +2,7 @@
   "title": "Binary-additive MDS codes on sixteen symbols and the ququart Singleton spectrum",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Preprint. Binary-additive MDS codes on sixteen symbols with integral symbol dimension and codimension both at least four have length at most 17. At lengths 13 through 17 every such code is projective generalized Reed–Solomon up to coordinate permutations and independent invertible binary symbol maps. A field-linear length-12 example proves sharpness. Exactly 36 parameter pairs attain Singleton equality at distance at least three for unassisted binary-additive ququart stabilizers. At logical dimension zero the distance is the minimum nonzero stabilizer weight. The archive contains the paper, LaTeX source, finite records and verification software. Run python3 verify.py to regenerate and check the records. The paper and numerical records are licensed under CC BY 4.0 and the verification software under MIT as detailed in LICENSE.",
+  "description": "This revision proves field linearity from length twelve for binary-additive MDS codes on sixteen symbols with integral dimension and codimension at least four. The 21 classes at length twelve recover the known scalar lists under independent invertible binary symbol changes and permutations. Six classes fall outside the projective generalized Reed–Solomon family. The paper determines the exceptional groups and retains the sharp projective threshold of thirteen, the length ceiling of seventeen and the 36-pair Singleton spectrum for unassisted binary-additive ququart stabilizers at distance at least three. The verifier reconstructs the 2,332 candidates at dimensions five and six and checks all 530 rejections by explicit singular minors and nonzero kernel vectors. Run python3 verify.py to regenerate and check the finite records. The manuscript and numerical records are licensed under CC BY 4.0 and the software under MIT as detailed in LICENSE.",
   "creators": [
     {
       "name": "Sanchez, Bryan",
@@ -12,22 +12,22 @@
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
-  "publication_date": "2026-12-14",
+  "language": "eng",
+  "version": "2.0.0",
   "keywords": [
     "quantum MDS codes",
     "ququarts",
     "additive codes",
+    "stabilizer codes",
     "partial spreads",
-    "Reed-Solomon codes",
-    "stabilizer codes"
+    "generalized Reed-Solomon codes"
   ],
   "related_identifiers": [
     {
       "relation": "isSupplementedBy",
-      "identifier": "https://github.com/Brsanch/ququart-singleton-spectrum/releases/tag/v1.0.0",
+      "identifier": "https://github.com/Brsanch/ququart-singleton-spectrum/releases/tag/v2.0.0",
       "resource_type": "software"
     }
   ],
-  "version": "1.0.0",
-  "language": "eng"
+  "publication_date": "2026-12-15"
 }
